@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBRS_Morphix-it | Demander une intervention</title>
+<link rel="icon" href="image/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<main>
+<section class="pagehead"><div class="wrap ph-grid">
+  <div>
+    <h1>Demander une intervention</h1>
+    <p class="lead">Décrivez votre problème. Je reviens vers vous rapidement avec une solution.</p>
+  </div>
+  <div class="stage mini"><div class="blob"></div><div class="doodle" data-icon="mail"></div></div>
+</div></section>
+
+<section><div class="wrap form-grid">
+  <div class="window light">
+    <div class="bar"><i></i><i></i><i></i><span>nouvelle_demande</span></div>
+    <form id="form-demande">
+      <label>Nom<input name="nom" required autocomplete="name"></label>
+      <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+      <label>Téléphone<input name="telephone" autocomplete="tel"></label>
+      <label>Décrivez votre besoin<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Envoyer la demande</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+  <div class="bowl-big" data-slot="aide" data-fallback="mail"></div>
+</div></section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
