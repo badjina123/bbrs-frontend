@@ -411,12 +411,12 @@ charger();
 
     /* Enregistrement également sur le backend local si actif */
     try {
-      const resp = await fetch('/api/demandes', {
+      const resp = await fetch(((window.AWS_CONFIG && AWS_CONFIG.API_URL) || '') + '/demandes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nom, email, telephone, message: messageComplet })
+        body: JSON.stringify({ nom, email, telephone, prestation: prest, mode: md, message: messageComplet })
       });
-      if (resp.ok && !sb) {
+      if (resp.ok) {
         const resumeWALocal = encodeURIComponent(
           `Bonjour BBRS Morphix IT,\n\nNom : ${nom}\nE-mail : ${email}\n` +
           (telephone ? `Téléphone : ${telephone}\n` : '') +
