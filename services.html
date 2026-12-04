@@ -1,35 +1,97 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBRS_Morphix-it | Services</title>
-<link rel="icon" href="image/logo.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services BBRS Morphix IT Solutions</title>
+  <meta name="description" content="Administration Windows Server et Linux, supervision Zabbix, Wazuh et Splunk, réseaux locaux, pfSense et installation de postes à Dakar et à distance.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=5">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=5">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="extra.css?v=10">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-<section class="pagehead"><div class="wrap ph-grid">
-  <div>
-    <h1>Services</h1>
-    <p class="lead">Tout ce que je peux faire pour vous, du simple dépannage au projet complet.</p>
-  </div>
-  <div class="stage mini"><div class="blob"></div><div class="doodle" data-icon="tools"></div></div>
-</div></section>
+  <!-- ==================== EN-TÊTE AVEC PHOTO ORDINATEUR ==================== -->
+  <section class="pagehead">
+    <div class="wrap ph-grid">
+      <div>
+        <div class="eyebrow">Prestations informatiques</div>
+        <h1>Mes services</h1>
+        <p class="lead" style="margin-bottom:0">Des prestations claires autour de Windows Server et sa sauvegarde, des systèmes Linux, de la supervision Zabbix, Wazuh et Splunk, des réseaux locaux et de la sécurité.</p>
+      </div>
 
-<section><div class="wrap">
-  <div class="tiles" id="liste-services"></div>
-  <div style="margin-top:3rem"><a class="btn" href="intervention.html">Demander une intervention</a></div>
-</div></section>
+      <figure class="ph-photo-card">
+        <img src="image/accueil.jpeg" alt="Poste de travail et supervision informatique BBRS Morphix IT">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== LISTE DES SERVICES ==================== -->
+  <section>
+    <div class="wrap">
+      <div class="tiles-3" id="liste-services"></div>
+    </div>
+  </section>
+
+  <!-- ==================== MODES D'INTERVENTION ==================== -->
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Trois façons d'intervenir</div>
+        <h2>Choisissez la formule adaptée à votre situation</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-ic" data-icon="cloud"></div>
+          <h3>À distance par Internet</h3>
+          <p>Idéal pour l'installation de logiciels, l'assistance Linux, l'administration et la sauvegarde de Windows Server, la configuration du pare-feu pfSense, le diagnostic réseau ou la supervision Zabbix, Wazuh et Splunk.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ic" data-icon="pin"></div>
+          <h3>Sur place à Dakar</h3>
+          <p>Je me déplace dans vos locaux ou à domicile pour l'installation de Windows ou Linux, les pilotes, la configuration du pare-feu pfSense, le réseau local et l'assistance au câblage réseau.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ic" data-icon="layers"></div>
+          <h3>En forfait mensuel</h3>
+          <p>Une formule régulière pour suivre vos ordinateurs chaque mois et assister votre équipe sans mauvaise surprise.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APPEL À L'ACTION ==================== -->
+  <section class="band">
+    <div class="wrap band-grid">
+      <div>
+        <div class="eyebrow">Tarifs transparents</div>
+        <h2>Vous souhaitez connaître le tarif pour votre besoin ?</h2>
+        <p class="lead">Consultez la grille tarifaire complète ou envoyez-moi directement votre demande.</p>
+        <div class="cta-row" style="margin-bottom:0">
+          <a class="btn gold" href="tarif.html">Voir les tarifs</a>
+          <a class="btn ghost" href="intervention.html">Demander une intervention</a>
+        </div>
+      </div>
+
+      <div class="band-photo">
+        <img src="image/illus-aide.jpg" alt="Assistance informatique BBRS Morphix IT">
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="site-footer"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
+<script src="layout.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

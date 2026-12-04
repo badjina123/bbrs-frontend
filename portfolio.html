@@ -1,37 +1,73 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBRS_Morphix-it | Portfolio</title>
-<link rel="icon" href="image/logo.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio BBRS Morphix IT Solutions</title>
+  <meta name="description" content="Exemples de réalisations techniques BBRS Morphix IT Solutions : Zabbix, Splunk, Wazuh, pfSense, Active Directory et réseaux locaux.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=5">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=5">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="extra.css?v=10">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-<section class="pagehead"><div class="wrap ph-grid">
-  <div>
-    <h1>Portfolio</h1>
-    <p class="lead">Quelques réalisations pour vous montrer ma façon de travailler.</p>
-  </div>
-  <div class="stage mini"><div class="blob"></div><div class="doodle" data-icon="frame"></div></div>
-</div></section>
+  <!-- ==================== EN-TÊTE ==================== -->
+  <section class="pagehead">
+    <div class="wrap ph-grid">
+      <div>
+        <div class="eyebrow">Exemples concrets</div>
+        <h1>Mes réalisations</h1>
+        <p class="lead" style="margin-bottom:0">Découvrez mes mises en place autour de Zabbix, Splunk, Wazuh, pfSense, Windows Server, la sauvegarde Windows Server et les réseaux locaux. Cliquez sur un projet pour consulter les étapes de réalisation.</p>
+      </div>
 
-<section><div class="wrap">
-  <div data-medias="portfolio"></div>
-  <div id="liste-port" hidden></div>
-  <div style="margin-top:3rem"><a class="btn" href="intervention.html">Demander une intervention</a></div>
-</div></section>
+      <div class="ph-badge-card">
+        <img src="image/logo.png?v=5" alt="Logo BBRS Morphix IT Solutions">
+        <div>
+          <b>Projets réalisés</b>
+          <small>Supervision, systèmes et sécurité</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CARTES FILTRABLES INTERACTIVES ==================== -->
+  <section>
+    <div class="wrap">
+      <div data-medias="portfolio"></div>
+      <div class="m-grid" id="liste-portfolio" hidden style="margin-top:2rem"></div>
+    </div>
+  </section>
+
+  <!-- ==================== APPEL À L'ACTION ==================== -->
+  <section class="band">
+    <div class="wrap band-grid">
+      <div>
+        <div class="eyebrow">Votre projet ou votre équipe</div>
+        <h2>Besoin d'une installation similaire ou d'un renfort technique ?</h2>
+        <p class="lead">Contactez-moi pour mettre en place ces outils dans votre structure ou pour échanger autour d'un stage, d'un emploi ou d'une collaboration.</p>
+        <div class="cta-row" style="margin-bottom:0">
+          <a class="btn gold" href="intervention.html">Prendre contact</a>
+          <a class="btn ghost" href="apropos.html">Découvrir mon profil</a>
+        </div>
+      </div>
+
+      <div class="band-photo">
+        <img src="image/accueil.jpeg" alt="Équipement informatique et réseau BBRS Morphix IT">
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="site-footer"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
-<script src="medias.js"></script>
+<script src="layout.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="medias.js?v=10"></script>
 </body>
 </html>

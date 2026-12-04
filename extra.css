@@ -1,40 +1,574 @@
-/* tableaux de tarifs */
-.jump{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:3rem}
-.jump a{text-decoration:none;font-weight:800;font-size:.95rem;padding:.5rem 1rem;background:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
-.jump a:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.bloc{margin-bottom:4.5rem;scroll-margin-top:90px}
-.bloc>h2{margin-bottom:.4rem}
-.bloc>.sub{margin-bottom:1.6rem;opacity:.85}
-.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
-.tbl th{background:var(--ink);color:#fff;font-family:var(--display);text-align:left;padding:.9rem 1.1rem;font-size:1.05rem}
-.tbl td{padding:.95rem 1.1rem;border-top:2px solid var(--lav);vertical-align:top}
-.tbl td:first-child{font-weight:800}
-.tbl .px{font-family:var(--mono);font-weight:600;color:var(--blue);white-space:nowrap}
-.tbl tbody tr:hover td{background:#F1EFFF}
-.note{margin-top:1.2rem;font-size:.95rem;font-family:var(--mono);background:var(--lav);border:2px dashed var(--ink);border-radius:12px;padding:.8rem 1.1rem;max-width:none}
+/* ============================================================================
+   EXTRA.CSS
+   Tableaux de Tarifs Modifiables, Convertisseur de Devise et Forfaits Mensuels
+   ============================================================================ */
 
-/* forfaits mensuels */
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.8rem}
-.plan{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:1.8rem;box-shadow:6px 6px 0 var(--ink);border-top:10px solid var(--blue)}
-.plan.star{border-top-color:var(--coral);box-shadow:6px 6px 0 var(--coral)}
-.plan .big{font-family:var(--display);font-size:2.4rem;font-weight:700;color:var(--blue);margin:.2rem 0 1rem}
-.plan .big small{font-size:1rem;color:var(--ink);font-weight:600}
-.plan ul{list-style:none;padding:0;display:grid;gap:.5rem}
-.plan li::before{content:"✔ ";color:var(--coral);font-weight:800}
+.tarif-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.4rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
 
-/* listes de conditions et compétences */
-.checks{list-style:none;padding:0;display:grid;gap:.6rem;max-width:62ch}
-.checks li::before{content:"✔ ";color:var(--blue);font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 1.8rem}
-.chips span{font-family:var(--mono);font-size:.85rem;font-weight:600;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.35rem .9rem;box-shadow:3px 3px 0 var(--cyan)}
-.prose p{margin-bottom:1.1rem}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
 
-/* téléphone : le tableau devient une liste de cartes */
-@media(max-width:700px){
-  .tbl thead{display:none}
-  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block}
-  .tbl tr{border-top:2px solid var(--ink);padding:.6rem 0}
-  .tbl tr:first-child{border-top:0}
-  .tbl td{border:0;padding:.25rem 1.1rem}
-  .tbl td::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:.75rem;opacity:.6;font-weight:600}
+.jump a {
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.48rem 0.92rem;
+  color: var(--text-secondary);
+  border-radius: 9px;
+  transition: all 0.2s var(--ease);
+}
+
+.jump a:hover {
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+.tarif-tools-right {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.tarif-search {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.86rem;
+  width: 220px;
+  border-radius: 9px;
+}
+
+.currency-switch {
+  display: inline-flex;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 2px;
+}
+
+.currency-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.36rem 0.68rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+.currency-switch button.active {
+  background: var(--royal);
+  color: #FFFFFF;
+}
+
+.edit-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.52rem 1rem;
+  border-radius: 9px;
+  border: 1.5px solid var(--gold);
+  background: var(--bg-card);
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+[data-theme="light"] .edit-mode-btn {
+  color: var(--royal);
+  border-color: var(--royal);
+}
+
+.edit-mode-btn:hover,
+.edit-mode-btn.active {
+  background: var(--gold);
+  color: #FFFFFF;
+  border-color: var(--gold);
+}
+
+/* Bandeau Administrateur en Mode Édition */
+.admin-tarif-bar {
+  background: linear-gradient(145deg, #191545, #2D2678);
+  color: #FFFFFF;
+  border: 2px solid #38BDF8;
+  border-radius: 16px;
+  padding: 1.3rem 1.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-md);
+  animation: paneFadeIn 0.35s var(--ease);
+}
+
+.admin-tarif-bar[hidden] {
+  display: none;
+}
+
+.admin-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin-bar-top strong {
+  font-family: var(--display);
+  font-size: 1.08rem;
+  color: #BAE6FD;
+  display: block;
+}
+
+.admin-bar-top p {
+  color: #CBD5E1;
+  font-size: 0.86rem;
+  margin-top: 0.15rem;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.admin-status-msg {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #6EE7B7;
+}
+
+.edit-input {
+  width: 100%;
+  padding: 0.48rem 0.68rem;
+  font-size: 0.88rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-royal);
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+
+.row-admin-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.icon-mini-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.icon-mini-btn:hover {
+  border-color: var(--royal-bright);
+  background: var(--royal-soft);
+}
+
+.icon-mini-btn.del:hover {
+  border-color: #DC2626;
+  background: rgba(220, 38, 38, 0.16);
+  color: #F87171;
+}
+
+.add-row-bar {
+  padding: 0.85rem 1.25rem;
+  background: var(--bg-elevated);
+  border-top: 1px dashed var(--border-strong);
+}
+
+.bloc {
+  margin-bottom: 4.2rem;
+  scroll-margin-top: 96px;
+}
+
+.bloc-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.bloc > h2,
+.bloc-head h2 {
+  margin-bottom: 0.3rem;
+}
+
+.bloc .sub {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+/* Tableaux */
+.tbl-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+}
+
+.tbl th {
+  background: linear-gradient(135deg, #191545, #2D2678);
+  color: #F8FAFC;
+  font-family: var(--display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid #38BDF8;
+}
+
+.tbl td {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  vertical-align: middle;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.tbl tbody tr:first-child td {
+  border-top: none;
+}
+
+.tbl td:first-child {
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.tbl .px {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #7DD3FC;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .tbl .px {
+  color: var(--royal);
+}
+
+.tbl .act {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tbl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+.tbl-btn:hover {
+  border-color: var(--royal-bright);
+  background: var(--royal-soft);
+}
+
+.tbl-btn.selected {
+  background: var(--royal);
+  color: #FFFFFF;
+  border-color: var(--royal-bright);
+}
+
+.tbl tbody tr:hover td {
+  background: var(--bg-card-hover);
+}
+
+.tbl tbody tr.in-quote td {
+  background: var(--royal-soft);
+}
+
+.note {
+  margin-top: 1.15rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  padding: 0.9rem 1.15rem;
+  max-width: none;
+}
+
+/* Tiroir flottant du Simulateur de Devis */
+.quote-drawer {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%) translateY(140%);
+  z-index: 60;
+  width: min(860px, calc(100% - 2rem));
+  background: linear-gradient(135deg, #191545, #2D2678);
+  color: #FFFFFF;
+  border: 2px solid #38BDF8;
+  border-radius: 16px;
+  padding: 1rem 1.35rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  transition: transform 0.38s var(--ease);
+}
+
+.quote-drawer.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+.qd-info strong {
+  font-family: var(--display);
+  font-size: 1rem;
+  color: #FFFFFF;
+  display: block;
+}
+
+.qd-info span {
+  font-size: 0.84rem;
+  color: #BAE6FD;
+}
+
+.qd-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Forfaits mensuels */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
+.plan {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.plan:hover {
+  transform: translateY(-5px);
+  border-color: var(--royal-bright);
+}
+
+.plan.star {
+  background: linear-gradient(155deg, #191545 0%, #2D2678 100%);
+  color: #FFFFFF;
+  border: 2px solid #38BDF8;
+  box-shadow: var(--shadow-md);
+}
+
+.plan.star h3 {
+  color: #FFFFFF;
+}
+
+.plan.star .plan-desc {
+  color: #E4E2F8;
+}
+
+.plan.star li {
+  color: #F8FAFC;
+}
+
+.plan-badge {
+  position: absolute;
+  top: -12px;
+  right: 1.5rem;
+  font-family: var(--display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #0284C7, #38BDF8);
+  color: #FFFFFF;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.32);
+}
+
+.plan h3 {
+  font-size: 1.32rem;
+  margin-bottom: 0.25rem;
+}
+
+.plan-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.plan .big {
+  font-family: var(--display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0.2rem 0 1.4rem;
+  line-height: 1.1;
+}
+
+.plan.star .big {
+  color: #7DD3FC;
+}
+
+.plan .big small {
+  font-family: var(--body);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.plan.star .big small {
+  color: #E4E2F8;
+}
+
+.plan ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1.8rem;
+  flex: 1;
+}
+
+.plan li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+}
+
+.plan li::before {
+  content: "✓";
+  color: var(--emerald);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.plan.star li::before {
+  color: #38BDF8;
+}
+
+.checks {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  max-width: 64ch;
+}
+
+.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.checks li::before {
+  content: "✓";
+  color: var(--emerald);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.2rem 0 1.8rem;
+}
+
+.chips span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+}
+
+@media (max-width: 740px) {
+  .tbl thead {
+    display: none;
+  }
+  .tbl, .tbl tbody, .tbl tr, .tbl td {
+    display: block;
+    width: 100%;
+  }
+  .tbl tr {
+    border-top: 1px solid var(--border-strong);
+    padding: 0.85rem 0;
+  }
+  .tbl tr:first-child {
+    border-top: 0;
+  }
+  .tbl td {
+    border: 0;
+    padding: 0.3rem 1.15rem;
+  }
+  .tbl td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.1rem;
+  }
+  .tbl .act {
+    text-align: left;
+    margin-top: 0.35rem;
+  }
 }

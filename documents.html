@@ -1,33 +1,156 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBRS_Morphix-it | Documents</title>
-<link rel="icon" href="image/logo.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documents et Publications BBRS Morphix IT Solutions</title>
+  <meta name="description" content="Mes documents techniques aux formats Word et PDF ainsi que mes publications chez BBRS Morphix IT Solutions.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=8">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="extra.css?v=10">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-<section class="pagehead"><div class="wrap">
-  <h1>Documents</h1>
-  <p class="lead">Documents à télécharger.</p>
-</div></section>
+  <!-- ==================== EN-TÊTE ==================== -->
+  <section class="pagehead">
+    <div class="wrap ph-grid">
+      <div>
+        <div class="eyebrow">Bibliothèque Word, PDF et Notes</div>
+        <h1>Mes documents et supports techniques</h1>
+        <p class="lead" style="margin-bottom:1.05rem">
+          <strong>« Voici mon travail, il ne cesse de s'améliorer au fil de mes projets et de mes apprentissages. »</strong>
+        </p>
+        <p class="ph-subtext">
+          Retrouvez ici mes fiches récapitulatives, procédures techniques et dossiers de présentation aux formats <strong>Word (.docx)</strong> et <strong>PDF (.pdf)</strong>, ainsi que mes publications techniques. Chaque nouvelle réalisation vient enrichir cet espace.
+        </p>
+      </div>
 
-<section><div class="wrap">
-  <p id="docs-statut">Chargement…</p>
-  <ul id="docs-liste"></ul>
-</div></section>
+      <div style="display:flex;flex-direction:column;gap:0.9rem;align-items:flex-end">
+        <div class="ph-badge-card">
+          <img src="image/logo.png?v=8" alt="Logo BBRS Morphix IT Solutions">
+          <div>
+            <b>Formats Word et PDF</b>
+            <small>Lecture directe et téléchargement</small>
+          </div>
+        </div>
+        <div class="ph-soft-art" aria-hidden="true">
+          <img src="image/ambiance-2.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DOCUMENTS WORD / PDF & PUBLICATIONS ==================== -->
+  <section>
+    <div class="wrap">
+
+      <!-- Compteurs dynamiques -->
+      <div class="docs-stats-bar cols-4">
+        <div class="doc-stat-tile">
+          <div class="doc-stat-num" id="stat-total-docs">2</div>
+          <div class="doc-stat-label">
+            <b>Documents publiés</b>
+            <small>Fiches, procédures et présentations</small>
+          </div>
+        </div>
+        <div class="doc-stat-tile">
+          <div class="doc-stat-num is-pdf" id="stat-pdf-docs">1</div>
+          <div class="doc-stat-label">
+            <b>Fichiers PDF (.pdf)</b>
+            <small>Aperçu immédiat en ligne ou téléchargement</small>
+          </div>
+        </div>
+        <div class="doc-stat-tile">
+          <div class="doc-stat-num is-word" id="stat-word-docs">1</div>
+          <div class="doc-stat-label">
+            <b>Fichiers Word (.doc, .docx)</b>
+            <small>Dossiers structurés prêts à ouvrir dans Word</small>
+          </div>
+        </div>
+        <div class="doc-stat-tile">
+          <div class="doc-stat-num is-pub" id="stat-pub-notes">1</div>
+          <div class="doc-stat-label">
+            <b>Notes techniques</b>
+            <small>Comptes rendus et apprentissages</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre publique épurée : uniquement filtres et recherche (aucun bouton d'ajout sur cette page) -->
+      <div class="docs-controls-bar">
+        <div class="doc-filter-tabs" role="tablist" aria-label="Filtrer par type de fichier">
+          <button type="button" class="doc-filter-btn active" data-doc-filter="all">Tous les documents</button>
+          <button type="button" class="doc-filter-btn" data-doc-filter="pdf">PDF uniquement</button>
+          <button type="button" class="doc-filter-btn" data-doc-filter="word">Word uniquement</button>
+        </div>
+
+        <div class="doc-search-wrap" style="max-width:440px">
+          <input type="search" id="doc-search-input" placeholder="Rechercher un sujet (pfSense, Windows Server, Zabbix, Splunk...)" aria-label="Rechercher un document ou une publication">
+        </div>
+      </div>
+
+      <!-- Grille publique des cartes Word & PDF -->
+      <div class="docs-showcase-grid" id="docs-grid"></div>
+
+      <!-- Section publique des textes et notes publiés depuis le backend -->
+      <div class="pub-section-box" id="mes-publications">
+        <div class="sec-head" style="margin-bottom:1rem">
+          <div class="eyebrow">Comptes rendus et notes techniques</div>
+          <h2>Mes publications écrites</h2>
+          <p>Mes retours de pratique, procédures résumées et avancées techniques publiés au fil de mon apprentissage.</p>
+        </div>
+
+        <div class="pub-grid" id="pub-grid"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== BANDEAU RECRUTEURS / CLIENTS ==================== -->
+  <section class="band">
+    <div class="wrap band-grid">
+      <div>
+        <div class="eyebrow">Stage, emploi ou prestation</div>
+        <h2>Vous souhaitez recevoir mon CV ou échanger sur un projet ?</h2>
+        <p class="lead">Je transmets volontiers mes dossiers complets et reste disponible pour un stage, un poste junior en entreprise ou une intervention informatique à Dakar et à distance.</p>
+        <div class="cta-row" style="margin-bottom:0">
+          <a class="btn gold" href="intervention.html">Me contacter directement</a>
+          <a class="btn ghost" href="apropos.html">Lire ma présentation</a>
+        </div>
+      </div>
+
+      <div class="band-photo">
+        <img src="image/ambiance-1.jpg" alt="Univers informatique BBRS Morphix IT Solutions">
+      </div>
+    </div>
+  </section>
 </main>
+
+<!-- Fenêtre d'aperçu PDF en direct pour les visiteurs -->
+<div class="bbrs-modal-backdrop" id="pdf-preview-modal" hidden>
+  <div class="bbrs-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-preview-title" style="max-width:920px;width:95vw">
+    <button type="button" class="bbrs-modal-close" data-close-pdf-modal aria-label="Fermer">&times;</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:0.85rem;padding-right:2.4rem">
+      <div>
+        <span class="eyebrow" style="margin-bottom:0.2rem">Lecture directe PDF</span>
+        <h3 id="pdf-preview-title" style="margin:0;font-size:1.15rem">Aperçu du document</h3>
+      </div>
+      <a class="btn sm" id="pdf-preview-download" href="#" download>Télécharger le PDF</a>
+    </div>
+    <iframe id="pdf-preview-iframe" class="pdf-preview-frame" title="Aperçu du fichier PDF" src="about:blank"></iframe>
+  </div>
+</div>
 
 <footer id="site-footer"></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
-<script src="documents.js"></script>
+<script src="layout.js?v=10"></script>
+<script src="catalogue-public.js?v=10"></script>
+<script src="documents.js?v=10"></script>
 </body>
 </html>

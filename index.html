@@ -1,70 +1,519 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBRS_Morphix-it | Accueil</title>
-<link rel="icon" href="image/logo.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accueil BBRS Morphix IT Solutions</title>
+  <meta name="description" content="BBRS Morphix IT Solutions accompagne particuliers et entreprises en administration systèmes, réseaux locaux, supervision Zabbix, Wazuh, Splunk et sécurité à Dakar et à distance.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=5">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=5">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="extra.css?v=10">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <h1 data-key="hero_titre">L'informatique qui marche, expliquée simplement.</h1>
-    <p class="lead" data-key="hero_texte">BBRS_Morphix-it dépanne, sécurise et fait évoluer vos équipements et vos outils numériques, chez vous ou à distance.</p>
-    <div class="cta-row">
-      <a class="btn" href="intervention.html">Demander une intervention</a>
-      <a class="btn ghost" href="portfolio.html">Voir mes réalisations</a>
+  <!-- ==================== ACCUEIL CAPTIVANT AVEC LOGO ET ORDINATEUR ==================== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div data-reveal="left" class="is-visible">
+        <div class="hero-brand-pill">
+          <img src="image/logo.png?v=5" alt="Logo BBRS Morphix IT Solutions">
+          <div>
+            <strong>BBRS Morphix IT Solutions</strong>
+            <small>Systèmes, réseaux, sécurité et supervision</small>
+          </div>
+        </div>
+
+        <h1 data-key="hero_titre">
+          Concentrez-vous sur votre métier, <span class="text-gold">je veille sur votre informatique.</span>
+        </h1>
+
+        <p class="lead" data-key="hero_texte" style="margin-bottom:1.25rem">
+          Un serveur à administrer, un parc à superviser ou un poste à installer proprement ? BBRS Morphix IT intervient à Dakar et à distance pour configurer vos systèmes, sécuriser votre réseau et surveiller vos infrastructures.
+        </p>
+
+        <div class="slogan-quote-card">
+          <small>Ma devise au quotidien</small>
+          <blockquote>« En informatique, on ne peut pas tout connaître, mais on peut tout apprendre. »</blockquote>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn gold" href="intervention.html">Demander une intervention</a>
+          <a class="btn ghost" href="tarif.html">Découvrir les tarifs</a>
+        </div>
+
+        <div class="engagements">
+          <div class="eng">
+            <div class="ic" data-icon="cloud"></div>
+            <div>
+              <b>Sur site ou à distance</b>
+              <span>À Dakar et partout en ligne</span>
+            </div>
+          </div>
+          <div class="eng">
+            <div class="ic" data-icon="tag"></div>
+            <div>
+              <b>Prix annoncés d'avance</b>
+              <span>Confirmés avant toute intervention</span>
+            </div>
+          </div>
+          <div class="eng">
+            <div class="ic" data-icon="briefcase"></div>
+            <div>
+              <b>Prestations et entreprise</b>
+              <span>Disponible aussi en stage ou emploi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo de l'ordinateur et du poste réseau + Blason officiel -->
+      <div class="hero-visual-stack" data-reveal="scale">
+        <div class="hero-floating-status">
+          <i></i> Disponible à Dakar et en ligne
+        </div>
+
+        <div class="hero-photo-frame">
+          <img data-img="hero_image" src="image/accueil.jpeg" alt="Poste informatique et supervision réseau BBRS Morphix IT">
+        </div>
+
+        <div class="hero-floating-crest">
+          <img src="image/logo-full.jpg?v=5" alt="Blason BBRS Morphix IT Solutions">
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="engagements">
-      <div class="eng">
-        <div class="ic" data-icon="cloud"></div>
-        <div><b>Sur site ou à distance</b><span>À Dakar et en ligne</span></div>
+  <!-- ==================== BANDEAU ANIMÉ DES COMPÉTENCES RÉELLES ==================== -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><i></i> Windows Server et Active Directory</span>
+      <span class="marquee-item"><i></i> Sauvegarde de Windows Server</span>
+      <span class="marquee-item"><i></i> Systèmes Linux</span>
+      <span class="marquee-item"><i></i> Supervision Zabbix</span>
+      <span class="marquee-item"><i></i> Sécurité Wazuh</span>
+      <span class="marquee-item"><i></i> Supervision Splunk</span>
+      <span class="marquee-item"><i></i> Configuration du pare-feu (pfSense)</span>
+      <span class="marquee-item"><i></i> Réseau local et assistance câblage</span>
+      <span class="marquee-item"><i></i> Windows Server et Active Directory</span>
+      <span class="marquee-item"><i></i> Sauvegarde de Windows Server</span>
+      <span class="marquee-item"><i></i> Systèmes Linux</span>
+      <span class="marquee-item"><i></i> Supervision Zabbix</span>
+      <span class="marquee-item"><i></i> Sécurité Wazuh</span>
+      <span class="marquee-item"><i></i> Supervision Splunk</span>
+      <span class="marquee-item"><i></i> Configuration du pare-feu (pfSense)</span>
+      <span class="marquee-item"><i></i> Réseau local et assistance câblage</span>
+    </div>
+  </div>
+
+  <!-- ==================== REPÈRES CLÉS ANIMÉS ==================== -->
+  <div class="metrics-strip">
+    <div class="wrap metrics-grid">
+      <div class="metric-item">
+        <div class="metric-val" data-count="100" data-suffix=" %">100 %</div>
+        <div class="metric-lbl">Tarif confirmé avec vous avant de commencer</div>
       </div>
-      <div class="eng">
-        <div class="ic" data-icon="tag"></div>
-        <div><b>Prix annoncés d'avance</b><span>Confirmés avant toute intervention</span></div>
+      <div class="metric-item">
+        <div class="metric-val" data-count="3000" data-prefix="Dès " data-suffix=" FCFA">Dès 3 000 FCFA</div>
+        <div class="metric-lbl">Pour une installation ou configuration à distance</div>
       </div>
-      <div class="eng">
-        <div class="ic" data-icon="shield"></div>
-        <div><b>Particuliers et entreprises</b><span>Dépannage, réseau, sécurité</span></div>
+      <div class="metric-item">
+        <div class="metric-val" data-count="6" data-suffix=" jours sur 7">6 jours sur 7</div>
+        <div class="metric-lbl">Disponible du lundi au samedi de 8h à 18h</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-val" data-count="3" data-suffix=" outils clés">3 outils clés</div>
+        <div class="metric-lbl">Zabbix, Wazuh et Splunk en supervision</div>
       </div>
     </div>
   </div>
-  <div class="stage">
-    <div class="blob"></div>
-    <div class="mascot" data-slot="accueil" data-fallback="chip" data-img="hero_image"></div>
-  </div>
-</div></section>
 
-<section><div class="wrap">
-  <h2>Par où commencer ?</h2>
-  <div class="tiles" style="margin-top:2rem">
-    <a class="tile" href="services.html"><div class="ic" data-icon="tools"></div><h3>Services</h3><p>Dépannage, sécurité, réseaux : ce que je peux faire pour vous.</p></a>
-    <a class="tile" href="portfolio.html"><div class="ic" data-icon="frame"></div><h3>Portfolio</h3><p>Des exemples concrets de mon travail, en images.</p></a>
-    <a class="tile" href="tarif.html"><div class="ic" data-icon="tag"></div><h3>Tarif</h3><p>Des prix clairs, annoncés avant d'intervenir.</p></a>
-  </div>
-</div></section>
+  <!-- ==================== PRÉSENTATION PERSONNELLE + PORTRAIT + STAGE / EMPLOI ==================== -->
+  <section>
+    <div class="wrap founder-grid">
+      <div class="founder-portrait-card">
+        <div class="founder-portrait-frame">
+          <img src="image/ma-photo.jpg?v=5" alt="Portrait de la fondatrice de BBRS Morphix IT Solutions">
+        </div>
+        <div class="founder-caption">
+          <strong>BBRS Morphix IT Solutions</strong>
+          <span>Profil junior en réseaux et systèmes informatiques</span>
+        </div>
+      </div>
 
-<section class="band"><div class="wrap band-grid">
-  <div>
-    <h2>Un souci sur votre ordinateur ?</h2>
-    <p class="lead">Décrivez-moi le problème en quelques lignes. Je vous réponds avec une solution.</p>
-    <a class="btn" href="intervention.html">Demander une intervention</a>
-  </div>
-  <div class="bowl-big" data-slot="aide" data-fallback="tools"></div>
-</div></section>
+      <div>
+        <div class="eyebrow">Qui est derrière BBRS Morphix IT ?</div>
+        <h2>Un profil junior passionné, rigoureux et toujours prêt à apprendre</h2>
+        <p style="margin-top:0.85rem">
+          Passionnée par l'administration des systèmes, la configuration du pare-feu pfSense, les réseaux locaux et la supervision informatique, j'accompagne les particuliers et les petites structures à Dakar et à distance avec sérieux, honnêteté et transparence.
+        </p>
+
+        <div class="slogan-quote-card">
+          <small>Mon slogan</small>
+          <blockquote>« En informatique, on ne peut pas tout connaître, mais on peut tout apprendre. »</blockquote>
+        </div>
+
+        <div class="opportunity-box">
+          <span class="opportunity-badge"><i></i> Ouverte aux opportunités en entreprise</span>
+          <h3>Disponible également pour un stage, un emploi ou une collaboration</h3>
+          <p>
+            En parallèle de mes prestations de services, je suis tout à fait prête à rejoindre une entreprise ou une équipe technique en <strong>stage, poste ou collaboration</strong> dans l'administration systèmes, les réseaux ou la supervision informatique.
+          </p>
+          <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1rem">
+            <a class="btn sm gold" href="intervention.html?prestation=Proposition%20de%20stage%2C%20emploi%20ou%20collaboration">Me proposer une opportunité</a>
+            <a class="btn sm ghost" href="apropos.html">En savoir plus sur mon parcours</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PARCOURS INTERACTIF EN 4 ÉTAPES ==================== -->
+  <section id="assistant" class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Votre besoin en 4 étapes</div>
+        <h2>Trouvez rapidement la prestation ou le contact adapté</h2>
+        <p class="lead" style="margin-bottom:0">Répondez à ces trois questions simples pour obtenir une orientation immédiate.</p>
+      </div>
+
+      <div class="wizard-shell" id="diagnostic-wizard">
+        <div class="wizard-steps-bar" role="tablist" aria-label="Étapes">
+          <button type="button" class="w-step-tab active" data-wstep-btn="1">
+            <span class="w-num">1</span> <span>Votre profil</span>
+          </button>
+          <button type="button" class="w-step-tab" data-wstep-btn="2">
+            <span class="w-num">2</span> <span>Votre besoin</span>
+          </button>
+          <button type="button" class="w-step-tab" data-wstep-btn="3">
+            <span class="w-num">3</span> <span>Mode souhaité</span>
+          </button>
+          <button type="button" class="w-step-tab" data-wstep-btn="4">
+            <span class="w-num">4</span> <span>Résultat</span>
+          </button>
+        </div>
+
+        <div class="wizard-body">
+          <!-- Étape 1 -->
+          <div class="wizard-pane active" data-wstep-pane="1">
+            <h3>Étape 1 : Qui êtes-vous ?</h3>
+            <p>Choisissez votre situation :</p>
+            <div class="wizard-choices">
+              <button type="button" class="w-choice" data-wfield="profil" data-wchoice="Particulier ou indépendant">
+                <b>Particulier ou indépendant</b>
+                <span>Pour installer Windows ou Linux, vos logiciels, vos pilotes ou un site vitrine.</span>
+              </button>
+              <button type="button" class="w-choice selected" data-wfield="profil" data-wchoice="Petite entreprise (2 à 10 postes)">
+                <b>Petite entreprise (2 à 10 postes)</b>
+                <span>Pour votre réseau local, vos postes de travail ou un suivi mensuel.</span>
+              </button>
+              <button type="button" class="w-choice" data-wfield="profil" data-wchoice="Entreprise avec serveurs">
+                <b>Entreprise avec serveurs</b>
+                <span>Pour Windows Server, Active Directory, Linux, pfSense, Zabbix, Wazuh ou Splunk.</span>
+              </button>
+              <button type="button" class="w-choice" data-wfield="profil" data-wchoice="Recruteur ou responsable IT">
+                <b>Recruteur ou responsable IT</b>
+                <span>Pour me proposer un stage, un emploi ou une collaboration technique.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Étape 2 -->
+          <div class="wizard-pane" data-wstep-pane="2">
+            <h3>Étape 2 : De quoi avez-vous besoin ?</h3>
+            <p>Cliquez sur le sujet principal :</p>
+            <div class="wizard-choices">
+              <button type="button" class="w-choice selected" data-wfield="besoin" data-wchoice="supervision">
+                <b>Supervision et sécurité</b>
+                <span>Zabbix, Wazuh, Splunk, pare-feu pfSense et protection des données.</span>
+              </button>
+              <button type="button" class="w-choice" data-wfield="besoin" data-wchoice="serveur">
+                <b>Serveurs, sauvegarde et Linux</b>
+                <span>Windows Server, sauvegarde Windows Server, Active Directory et Linux.</span>
+              </button>
+              <button type="button" class="w-choice" data-wfield="besoin" data-wchoice="reseau">
+                <b>Pare-feu pfSense, réseau ou VPN</b>
+                <span>Configuration pfSense, diagnostic IP, DNS et DHCP, VPN ou assistance câblage.</span>
+              </button>
+              <button type="button" class="w-choice" data-wfield="besoin" data-wchoice="poste">
+                <b>Installation système et logiciels</b>
+                <span>Installation Windows ou Linux sur site, logiciels, pilotes et sites web.</span>
+              </button>
+              <button type="button" class="w-choice" data-wfield="besoin" data-wchoice="opportunite">
+                <b>Stage, emploi ou collaboration</b>
+                <span>Intégrer votre équipe informatique sur place à Dakar ou à distance.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Étape 3 -->
+          <div class="wizard-pane" data-wstep-pane="3">
+            <h3>Étape 3 : Quel mode préférez-vous ?</h3>
+            <p>Choisissez la formule la plus pratique :</p>
+            <div class="wizard-choices">
+              <button type="button" class="w-choice selected" data-wfield="mode" data-wchoice="À distance">
+                <b>À distance par Internet</b>
+                <span>Prise en main rapide et sécurisée sans attendre un déplacement.</span>
+              </button>
+              <button type="button" class="w-choice" data-wfield="mode" data-wchoice="Sur site à Dakar">
+                <b>Sur place à Dakar</b>
+                <span>Déplacement dans vos locaux ou chez vous à Dakar.</span>
+              </button>
+              <button type="button" class="w-choice" data-wfield="mode" data-wchoice="Forfait mensuel">
+                <b>En forfait mensuel</b>
+                <span>Plusieurs interventions incluses chaque mois pour votre structure.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Étape 4 -->
+          <div class="wizard-pane" data-wstep-pane="4">
+            <div class="wizard-result">
+              <div>
+                <span class="eyebrow" style="margin-bottom:0.5rem">Étape 4 : Solution proposée</span>
+                <h3 id="wiz-res-title" style="font-size:1.4rem;margin-bottom:0.45rem">Supervision Zabbix, Wazuh, Splunk et sécurité pfSense</h3>
+                <p id="wiz-res-desc" style="margin-bottom:0.85rem">Installation et configuration de la supervision avec Zabbix, Wazuh ou Splunk.</p>
+                <p id="wiz-res-meta" style="font-weight:700;font-size:0.9rem;color:var(--gold);margin-bottom:1.25rem"></p>
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                  <a class="btn gold" id="wiz-res-cta" href="intervention.html">Continuer vers la demande</a>
+                  <button type="button" class="btn ghost sm" id="wiz-restart">Recommencer</button>
+                </div>
+              </div>
+
+              <div class="wizard-price-box">
+                <small>Estimation</small>
+                <strong id="wiz-res-price">De 15 000 à 30 000 FCFA</strong>
+                <span style="font-size:0.8rem;color:#CBD5E1;display:block">Le montant exact vous est toujours confirmé avant d'intervenir</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DOMAINES D'INTERVENTION INTERACTIFS ==================== -->
+  <section class="dark-surface">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Compétences techniques</div>
+        <h2>Ce que je réalise concrètement pour vous</h2>
+        <p class="lead" style="margin-bottom:0">Sélectionnez un domaine pour consulter le détail des prestations que je réalise.</p>
+      </div>
+
+      <div class="explorer-grid">
+        <div class="exp-tabs" role="tablist">
+          <button type="button" class="exp-tab active" data-exp-tab="p1">
+            <span class="exp-num">01</span>
+            <div>
+              <b>Supervision Zabbix, Wazuh et Splunk</b>
+              <span>Suivi des serveurs, analyse des journaux et alertes sécurité</span>
+            </div>
+          </button>
+
+          <button type="button" class="exp-tab" data-exp-tab="p2">
+            <span class="exp-num">02</span>
+            <div>
+              <b>Windows Server, sauvegarde et Linux</b>
+              <span>Active Directory, stratégies GPO, sauvegarde Windows Server et Linux</span>
+            </div>
+          </button>
+
+          <button type="button" class="exp-tab" data-exp-tab="p3">
+            <span class="exp-num">03</span>
+            <div>
+              <b>Pare-feu pfSense, réseau local et VPN</b>
+              <span>Configuration pfSense, diagnostic IP, DNS et DHCP, VPN et assistance câblage</span>
+            </div>
+          </button>
+
+          <button type="button" class="exp-tab" data-exp-tab="p4">
+            <span class="exp-num">04</span>
+            <div>
+              <b>Postes de travail et sites web</b>
+              <span>Installation systèmes, logiciels, pilotes et création de sites web</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="exp-stage">
+          <div class="exp-panel active" data-exp-panel="p1">
+            <span class="eyebrow">Supervision et sécurité</span>
+            <h3>Surveillez l'état de vos machines et vos journaux en temps réel</h3>
+            <p>J'installe et je configure vos outils de supervision pour détecter rapidement les anomalies, suivre vos journaux systèmes et renforcer la sécurité de votre infrastructure.</p>
+            <div class="exp-specs">
+              <div class="exp-spec"><small>Disponibilité</small>Supervision d'infrastructure avec Zabbix</div>
+              <div class="exp-spec"><small>Sécurité</small>Détection et suivi des alertes avec Wazuh</div>
+              <div class="exp-spec"><small>Analyse de logs</small>Centralisation et tableaux de bord avec Splunk</div>
+              <div class="exp-spec"><small>Données</small>Protection et sauvegarde de vos fichiers</div>
+            </div>
+            <a class="btn gold sm" href="services.html">Voir tous les services</a>
+          </div>
+
+          <div class="exp-panel" data-exp-panel="p2">
+            <span class="eyebrow">Administration systèmes et sauvegarde</span>
+            <h3>Structurez et protégez vos serveurs proprement</h3>
+            <p>J'administre vos environnements Windows Server et Linux, j'organise les accès de votre équipe et je mets en place la sauvegarde de Windows Server.</p>
+            <div class="exp-specs">
+              <div class="exp-spec"><small>Annuaire</small>Active Directory, utilisateurs et groupes</div>
+              <div class="exp-spec"><small>Sauvegarde</small>Sauvegarde et restauration de Windows Server</div>
+              <div class="exp-spec"><small>Règles GPO</small>Application de stratégies GPO</div>
+              <div class="exp-spec"><small>Linux et Windows</small>Installation sur site et assistance Linux</div>
+            </div>
+            <a class="btn gold sm" href="services.html">Voir tous les services</a>
+          </div>
+
+          <div class="exp-panel" data-exp-panel="p3">
+            <span class="eyebrow">Pare-feu pfSense et réseaux locaux</span>
+            <h3>Un réseau local protégé et bien configuré</h3>
+            <p>Je configure votre pare-feu pfSense, je raccorde vos équipements en réseau local, je diagnostique vos paramètres IP et j'interviens en tant qu'assistante sur le câblage réseau.</p>
+            <div class="exp-specs">
+              <div class="exp-spec"><small>Pare-feu</small>Configuration du pare-feu (pfSense)</div>
+              <div class="exp-spec"><small>Diagnostic</small>Analyse des soucis de connexion, IP, DNS et DHCP</div>
+              <div class="exp-spec"><small>Accès distant</small>Assistance à la configuration d'un VPN existant</div>
+              <div class="exp-spec"><small>Câblage</small>Participation en tant qu'assistante au câblage réseau</div>
+            </div>
+            <a class="btn gold sm" href="services.html">Voir tous les services</a>
+          </div>
+
+          <div class="exp-panel" data-exp-panel="p4">
+            <span class="eyebrow">Postes de travail et présence web</span>
+            <h3>Des postes prêts à travailler et un site vitrine clair</h3>
+            <p>J'installe proprement vos systèmes d'exploitation, vos logiciels essentiels et vos pilotes, et je crée ou mets à jour votre site vitrine.</p>
+            <div class="exp-specs">
+              <div class="exp-spec"><small>Systèmes</small>Installation Windows ou Linux sur site</div>
+              <div class="exp-spec"><small>Logiciels</small>Installation et configuration de vos applications</div>
+              <div class="exp-spec"><small>Pilotes</small>Installation des pilotes sur vos postes</div>
+              <div class="exp-spec"><small>Web</small>Création et mise à jour de votre site web</div>
+            </div>
+            <a class="btn gold sm" href="services.html">Voir tous les services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LES 5 ÉTAPES D'UNE INTERVENTION ==================== -->
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="eyebrow">Fonctionnement simple</div>
+        <h2>Comment se passe une intervention en 5 étapes</h2>
+        <p class="lead" style="margin-bottom:0">Tout est clair du premier contact jusqu'à la vérification finale avec vous.</p>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline-line" aria-hidden="true">
+          <div class="timeline-line-fill"></div>
+        </div>
+
+        <article class="tl-step">
+          <span class="tl-badge">1</span>
+          <span class="tl-meta">Première étape</span>
+          <h3>Vous m'expliquez votre besoin</h3>
+          <p>Par formulaire, téléphone ou WhatsApp, vous me décrivez l'installation ou la configuration souhaitée.</p>
+        </article>
+
+        <article class="tl-step">
+          <span class="tl-badge">2</span>
+          <span class="tl-meta">Deuxième étape</span>
+          <h3>Je vous annonce le prix à l'avance</h3>
+          <p>Je vous indique le tarif clairement avant de commencer. Rien n'est fait sans votre accord.</p>
+        </article>
+
+        <article class="tl-step">
+          <span class="tl-badge">3</span>
+          <span class="tl-meta">Troisième étape</span>
+          <h3>Vos fichiers sont mis à l'abri</h3>
+          <p>Avant toute manipulation importante, je veille à ce que vos documents professionnels et personnels soient bien protégés.</p>
+        </article>
+
+        <article class="tl-step">
+          <span class="tl-badge">4</span>
+          <span class="tl-meta">Quatrième étape</span>
+          <h3>Je réalise la configuration ou l'installation</h3>
+          <p>J'interviens à distance ou je me déplace dans vos locaux à Dakar pour mettre en place la solution proprement.</p>
+        </article>
+
+        <article class="tl-step">
+          <span class="tl-badge">5</span>
+          <span class="tl-meta">Cinquième étape</span>
+          <h3>Nous vérifions ensemble que tout fonctionne</h3>
+          <p>Nous testons chaque point avec vous et je vous explique simplement ce qui a été mis en place.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FORFAITS MENSUELS ==================== -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="eyebrow">Pour les entreprises</div>
+        <h2>Des forfaits mensuels sans mauvaise surprise</h2>
+        <p class="lead" style="margin-bottom:0">Deux formules claires pour assurer le suivi régulier des ordinateurs de votre structure.</p>
+      </div>
+
+      <div class="plans" style="max-width:860px;margin-inline:auto">
+        <article class="plan">
+          <h3>Standard</h3>
+          <p class="plan-desc">Pour les petites équipes jusqu'à 3 postes</p>
+          <div class="big">30 000 <small>FCFA par mois</small></div>
+          <ul>
+            <li>Assistance et maintenance logicielle</li>
+            <li>4 interventions par mois</li>
+            <li>Jusqu'à 3 ordinateurs</li>
+            <li>Du lundi au vendredi de 8h à 18h</li>
+          </ul>
+          <a class="btn ghost" href="tarif.html#forfaits">Voir tous les tarifs</a>
+        </article>
+
+        <article class="plan star">
+          <span class="plan-badge">Formule conseillée</span>
+          <h3>Business</h3>
+          <p class="plan-desc">Pour un suivi prioritaire jusqu'à 10 postes</p>
+          <div class="big">50 000 <small>FCFA par mois</small></div>
+          <ul>
+            <li>Assistance prioritaire</li>
+            <li>Suivi régulier de votre parc informatique</li>
+            <li>8 interventions par mois</li>
+            <li>Jusqu'à 10 ordinateurs</li>
+            <li>Du lundi au samedi de 8h à 18h</li>
+          </ul>
+          <a class="btn gold" href="intervention.html?prestation=Forfait%20Business&amp;mode=Forfait%20mensuel">Choisir ce forfait</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BANDEAU D'APPEL ==================== -->
+  <section class="band">
+    <div class="wrap band-grid">
+      <div>
+        <div class="eyebrow">Contact rapide</div>
+        <h2>Besoin d'une prestation ou envie d'échanger pour votre équipe ?</h2>
+        <p class="lead">Écrivez-moi en quelques lignes pour une intervention informatique, un devis ou une proposition de stage, d'emploi ou de collaboration.</p>
+        <div class="cta-row" style="margin-bottom:0">
+          <a class="btn gold" href="intervention.html">Prendre contact</a>
+          <a class="btn ghost" href="portfolio.html">Voir mes réalisations</a>
+        </div>
+      </div>
+
+      <div class="band-photo">
+        <img src="image/illus-aide.jpg" alt="Assistance informatique BBRS Morphix IT Solutions">
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="site-footer"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
+<script src="layout.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
