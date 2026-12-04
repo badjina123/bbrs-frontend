@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration Cloud AWS | BBRS Morphix IT Solutions</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="image/favicon.png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="fond.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="aws-topbar">
+  <div class="wrap aws-topbar-inner">
+    <a class="aws-brand" href="admin.html">
+      <img src="image/logo.png" alt="Logo BBRS Morphix IT Solutions">
+      <div>
+        <strong>Console Backend Cloud AWS</strong>
+        <small>BBRS Morphix IT Solutions : S3, Lambda et API Gateway</small>
+      </div>
+    </a>
+
+    <div class="aws-top-actions">
+      <span class="aws-pill-status" id="aws-status-pill">
+        <i></i> <span id="aws-status-text">Vérification API...</span>
+      </span>
+      <button type="button" class="btn sm ghost" id="theme-switch-btn">Mode sombre</button>
+      <a class="btn sm ghost" id="public-site-link" href="documents.html" target="_blank" rel="noopener">Voir le site public</a>
+      <button type="button" class="btn sm ghost" id="logout-btn" hidden>Déconnexion</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ==================== ÉCRAN DE CONNEXION SÉCURISÉ ==================== -->
+  <section class="login-card" id="login-view">
+    <span class="eyebrow">Espace propriétaire AWS</span>
+    <h1 style="font-size:1.5rem;margin-bottom:0.45rem">Connexion au Backend</h1>
+    <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:1.3rem">
+      Saisissez votre clé secrète administrateur (définie dans la variable <code>ADMIN_SECRET</code> de votre fonction AWS Lambda) pour gérer vos documents Word et PDF, vos textes publiés, votre portfolio et vos demandes clients.
+    </p>
+
+    <form id="login-form">
+      <div class="field" style="margin-bottom:1rem">
+        <label for="login-secret">Clé secrète administrateur</label>
+        <input type="password" id="login-secret" placeholder="Entrez votre code administrateur" autocomplete="current-password" required>
+      </div>
+
+      <details style="margin-bottom:1.1rem;font-size:0.85rem;color:var(--text-secondary)">
+        <summary style="cursor:pointer;font-weight:700">Adresse de l'API Gateway AWS (optionnel)</summary>
+        <div class="field" style="margin-top:0.65rem">
+          <label for="login-api-url">URL Invoke API Gateway</label>
+          <input type="url" id="login-api-url" placeholder="https://xxxx.execute-api.eu-north-1.amazonaws.com">
+          <small style="color:var(--text-muted)">Laissez tel quel pour utiliser la configuration de <code>aws-config.js</code>.</small>
+        </div>
+      </details>
+
+      <button type="submit" class="btn azure" id="login-submit-btn" style="width:100%">
+        Se connecter à l'administration
+      </button>
+      <div id="login-feedback" class="status-banner error" hidden></div>
+    </form>
+  </section>
+
+  <!-- ==================== TABLEAU DE BORD CLOUD AWS ==================== -->
+  <section class="dash-wrap" id="dash-view" hidden>
+    <!-- Indicateurs en direct -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-num" id="kpi-docs">0</div>
+        <div class="kpi-meta">
+          <b>Documents S3</b>
+          <small>Fichiers PDF et Word</small>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num azure" id="kpi-pubs">0</div>
+        <div class="kpi-meta">
+          <b>Textes publiés</b>
+          <small>Notes sur Documents</small>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num emerald" id="kpi-portfolio">0</div>
+        <div class="kpi-meta">
+          <b>Médias Portfolio</b>
+          <small>Captures et vidéos S3</small>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num" id="kpi-demandes">0</div>
+        <div class="kpi-meta">
+          <b>Messages reçus</b>
+          <small>Clients et opportunités</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Onglets de gestion -->
+    <nav class="admin-tabs" role="tablist" aria-label="Sections du backend AWS">
+      <button type="button" class="admin-tab active" data-tab="tab-docs">1. Documents Word et PDF</button>
+      <button type="button" class="admin-tab" data-tab="tab-pubs">2. Publier un texte</button>
+      <button type="button" class="admin-tab" data-tab="tab-portfolio">3. Médias Portfolio</button>
+      <button type="button" class="admin-tab" data-tab="tab-demandes">4. Demandes reçues</button>
+      <button type="button" class="admin-tab" data-tab="tab-cloud">5. État Cloud AWS</button>
+    </nav>
+
+    <!-- ==================== ONGLET 1 : DOCUMENTS WORD & PDF ==================== -->
+    <div class="tab-pane active" id="tab-docs">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Envoyer un fichier Word ou PDF vers Amazon S3</h2>
+            <p>Le fichier est envoyé directement dans votre bucket S3 via une URL présignée sécurisée, puis affiché sur la page publique <strong>Documents</strong>.</p>
+          </div>
+        </div>
+
+        <form id="doc-upload-form">
+          <div class="s3-dropzone" id="doc-dropzone">
+            <input type="file" id="doc-file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+            <div class="fmt-badges">
+              <span class="fmt-badge pdf">PDF (.pdf)</span>
+              <span class="fmt-badge word">WORD (.doc, .docx)</span>
+            </div>
+            <p style="font-weight:700;color:var(--text-main)">Glissez votre fichier ici ou cliquez pour parcourir votre ordinateur</p>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.2rem">Envoi direct vers Amazon S3 jusqu'à 50 Mo</p>
+            <div id="doc-file-pill" class="selected-pill" hidden></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="doc-title">Titre affiché sur le site</label>
+              <input type="text" id="doc-title" placeholder="Exemple : Procédure de sauvegarde Windows Server" required>
+            </div>
+            <div class="field">
+              <label for="doc-cat">Catégorie</label>
+              <select id="doc-cat">
+                <option value="Présentation">Présentation</option>
+                <option value="Procédure Systèmes">Procédure Systèmes</option>
+                <option value="Sauvegarde Windows Server">Sauvegarde Windows Server</option>
+                <option value="Pare-feu pfSense & Réseaux">Pare-feu pfSense et Réseaux</option>
+                <option value="Supervision Zabbix / Wazuh / Splunk">Supervision Zabbix, Wazuh et Splunk</option>
+                <option value="CV & Dossier professionnel">CV et Dossier professionnel</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="doc-desc">Résumé court pour les visiteurs</label>
+              <textarea id="doc-desc" rows="2" placeholder="Décrivez brièvement le contenu de ce document..."></textarea>
+            </div>
+          </div>
+
+          <div class="progress-wrap" id="doc-progress-wrap" hidden>
+            <div class="progress-bar" id="doc-progress-bar"></div>
+          </div>
+
+          <div style="margin-top:1.15rem;display:flex;gap:0.75rem;align-items:center">
+            <button type="submit" class="btn azure" id="doc-submit-btn">Téléverser sur AWS S3 et publier</button>
+          </div>
+          <div id="doc-feedback" class="status-banner" hidden></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Documents actuellement en ligne sur S3</h3>
+            <p>Vous pouvez ouvrir, télécharger ou retirer un document à tout moment.</p>
+          </div>
+          <button type="button" class="btn sm ghost" id="refresh-docs-btn">Actualiser</button>
+        </div>
+        <div class="item-list" id="docs-admin-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== ONGLET 2 : PUBLICATIONS ÉCRITES ==================== -->
+    <div class="tab-pane" id="tab-pubs">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 id="pub-editor-heading">Rédiger et publier un texte technique</h2>
+            <p>Votre texte est enregistré dans <code>meta/publications.json</code> sur Amazon S3 et affiché sur la page publique <strong>Documents</strong>.</p>
+          </div>
+        </div>
+
+        <form id="pub-form">
+          <input type="hidden" id="pub-id" value="">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pub-title">Titre de la publication</label>
+              <input type="text" id="pub-title" placeholder="Exemple : Mise en place des règles de filtrage sur pfSense" required>
+            </div>
+            <div class="field">
+              <label for="pub-cat">Rubrique</label>
+              <select id="pub-cat">
+                <option value="Note technique">Note technique</option>
+                <option value="Compte rendu de projet">Compte rendu de projet</option>
+                <option value="Apprentissage & Progression">Apprentissage et Progression</option>
+                <option value="Supervision & Sécurité">Supervision et Sécurité</option>
+                <option value="Systèmes & Sauvegarde">Systèmes et Sauvegarde</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="pub-body">Contenu du texte</label>
+              <textarea id="pub-body" rows="6" placeholder="Rédigez votre note professionnelle ici. Séparez vos paragraphes par une ligne vide." required></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:1.15rem;display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button type="submit" class="btn azure" id="pub-submit-btn">Publier le texte</button>
+            <button type="button" class="btn ghost" id="pub-cancel-btn" hidden>Annuler la modification</button>
+          </div>
+          <div id="pub-feedback" class="status-banner" hidden></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Textes déjà publiés</h3>
+            <p>Cliquez sur Modifier pour corriger un texte existant ou sur Supprimer pour le retirer.</p>
+          </div>
+        </div>
+        <div class="item-list" id="pubs-admin-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== ONGLET 3 : PORTFOLIO S3 ==================== -->
+    <div class="tab-pane" id="tab-portfolio">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Ajouter une capture ou démonstration au Portfolio</h2>
+            <p>Envoyez une capture d'écran (Zabbix, Splunk, Wazuh, pfSense, Windows Server) ou une courte vidéo sur Amazon S3.</p>
+          </div>
+        </div>
+
+        <form id="pf-form">
+          <div class="s3-dropzone" id="pf-dropzone">
+            <input type="file" id="pf-file" accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,image/*,video/mp4,video/webm" required>
+            <div class="fmt-badges">
+              <span class="fmt-badge">JPG / PNG / WEBP</span>
+              <span class="fmt-badge">MP4 / WEBM</span>
+            </div>
+            <p style="font-weight:700;color:var(--text-main)">Sélectionnez une image ou vidéo de réalisation</p>
+            <div id="pf-file-pill" class="selected-pill" hidden></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pf-title">Titre de la réalisation</label>
+              <input type="text" id="pf-title" placeholder="Exemple : Tableau de bord Zabbix sur Linux" required>
+            </div>
+            <div class="field">
+              <label for="pf-theme">Domaine technique</label>
+              <select id="pf-theme">
+                <option value="supervision">Supervision (Zabbix, Splunk)</option>
+                <option value="securite">Sécurité (Wazuh, pfSense)</option>
+                <option value="systemes">Systèmes (Windows Server, Linux)</option>
+                <option value="reseaux">Réseaux locaux et VPN</option>
+                <option value="sauvegarde">Sauvegarde Windows Server</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="pf-desc">Description</label>
+              <textarea id="pf-desc" rows="2" placeholder="Expliquez brièvement ce qui a été configuré..."></textarea>
+            </div>
+          </div>
+
+          <div class="progress-wrap" id="pf-progress-wrap" hidden>
+            <div class="progress-bar" id="pf-progress-bar"></div>
+          </div>
+
+          <div style="margin-top:1.15rem">
+            <button type="submit" class="btn azure" id="pf-submit-btn">Envoyer sur S3 et ajouter au Portfolio</button>
+          </div>
+          <div id="pf-feedback" class="status-banner" hidden></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Médias Portfolio stockés sur S3</h3>
+          </div>
+        </div>
+        <div class="item-list" id="pf-admin-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== ONGLET 4 : DEMANDES REÇUES ==================== -->
+    <div class="tab-pane" id="tab-demandes">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Demandes d'intervention et propositions reçues</h2>
+            <p>Messages envoyés depuis le formulaire de la page <strong>Demander une intervention</strong>.</p>
+          </div>
+          <button type="button" class="btn sm ghost" id="refresh-demandes-btn">Actualiser</button>
+        </div>
+        <div class="item-list" id="demandes-admin-list"></div>
+      </div>
+    </div>
+
+    <!-- ==================== ONGLET 5 : CONFIGURATION CLOUD AWS ==================== -->
+    <div class="tab-pane" id="tab-cloud">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Connexion à votre infrastructure AWS</h2>
+            <p>Vérifiez ici l'adresse API Gateway active et l'état de votre fonction AWS Lambda et de votre bucket Amazon S3.</p>
+          </div>
+          <button type="button" class="btn sm azure" id="test-aws-btn">Tester l'API maintenant</button>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom:1.15rem">
+          <div class="field full">
+            <label for="cfg-api-url">URL Invoke API Gateway active</label>
+            <input type="url" id="cfg-api-url" placeholder="https://xxxx.execute-api.eu-north-1.amazonaws.com">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-bottom:1.25rem">
+          <button type="button" class="btn sm" id="save-api-url-btn">Enregistrer cette URL</button>
+          <button type="button" class="btn sm ghost" id="reset-api-url-btn">Revenir à aws-config.js</button>
+        </div>
+
+        <pre class="code-block" id="aws-health-output">En attente de diagnostic...</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="aws-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
