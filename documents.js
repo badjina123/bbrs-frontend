@@ -75,7 +75,7 @@
     let loadedPubs = false;
 
     try {
-      const resp = await fetch('/api/documents', { cache: 'no-store' });
+      const resp = await fetch(((window.AWS_CONFIG && AWS_CONFIG.API_URL) || '') + '/documents', { cache: 'no-store' });
       if (resp.ok) {
         const data = await resp.json();
         if (Array.isArray(data.items)) {
@@ -86,7 +86,7 @@
     } catch (e) {}
 
     try {
-      const respP = await fetch('/api/publications', { cache: 'no-store' });
+      const respP = await fetch(((window.AWS_CONFIG && AWS_CONFIG.API_URL) || '') + '/publications', { cache: 'no-store' });
       if (respP.ok) {
         const dataP = await respP.json();
         if (Array.isArray(dataP.items)) {
