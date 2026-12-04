@@ -4,7 +4,7 @@
    Splunk, Windows Server, pfSense et Réseaux locaux)
    ============================================================================ */
 
-const MEDIAS_API = "https://xxxx.execute-api.REGION.amazonaws.com";
+const MEDIAS_API = (window.AWS_CONFIG && window.AWS_CONFIG.API_URL) || "";
 
 (function () {
   const MO = 1024 * 1024;
@@ -206,7 +206,7 @@ const MEDIAS_API = "https://xxxx.execute-api.REGION.amazonaws.com";
   async function charger(cat) {
     if (!MEDIAS_API || MEDIAS_API.includes('xxxx.execute-api')) return [];
     try {
-      const r = await fetch(`${MEDIAS_API}/fichiers?categorie=${encodeURIComponent(cat)}`);
+      const r = await fetch(`${MEDIAS_API}/${cat === "portfolio" ? "portfolio" : "fichiers?categorie=" + encodeURIComponent(cat)}`, { cache: "no-store" });
       if (!r.ok) return [];
       const d = await r.json();
       return d.items || [];
