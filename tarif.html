@@ -3,42 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tarifs BBRS Morphix IT Solutions</title>
-  <meta name="description" content="Consultez les tarifs clairs de BBRS Morphix IT Solutions à distance, sur site à Dakar et en forfaits mensuels.">
-  <link rel="icon" type="image/png" href="image/favicon.png?v=5">
-  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=5">
-  <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="theme.css?v=10">
-  <link rel="stylesheet" href="extra.css?v=10">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Tarifs et Reçu de Devis | Reve · BBRS MORPHIX IT Solutions</title>
+  <meta name="description" content="Consultez les tarifs clairs de BBRS MORPHIX IT Solutions, sélectionnez les prestations souhaitées et visualisez immédiatement votre reçu détaillé à côté du tableau.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=33">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="theme.css?v=33">
+  <link rel="stylesheet" href="extra.css?v=33">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-  <!-- ==================== EN-TÊTE ==================== -->
+  <!-- ==================== 1. EN-TÊTE BLEU NUIT & MORPHIX CONNECTION ==================== -->
   <section class="pagehead">
+    <div class="morphix-canvas" aria-hidden="true">
+      <svg viewBox="0 0 1440 360" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path class="mx-line-anim" d="M-20 285 C 330 225, 590 120, 935 175 C 1150 208, 1295 105, 1480 80" stroke="#58ABA8" stroke-opacity="0.24" stroke-width="1.1"/>
+        <circle cx="935" cy="175" r="3" fill="#9299E8" fill-opacity="0.65"/>
+      </svg>
+    </div>
+
     <div class="wrap ph-grid">
       <div>
-        <div class="eyebrow">Tarifs transparents</div>
-        <h1>Mes tarifs et forfaits</h1>
-        <p class="lead" style="margin-bottom:0">Des prix clairs, annoncés avant toute intervention. Cliquez sur « Ajouter au devis » pour calculer votre estimation selon vos besoins.</p>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="index.html?v=33">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <span>Tarifs</span>
+        </nav>
+        <div class="eyebrow">Devis instantané et transparent</div>
+        <h1>Mes tarifs et votre reçu en direct</h1>
+        <p class="lead" style="margin-bottom:0">
+          Cliquez sur une ou plusieurs prestations : votre <strong>reçu d'estimation détaillé avec le prix final</strong> se construit instantanément sous vos yeux.
+        </p>
       </div>
 
-      <figure class="ph-photo-card">
-        <img src="image/accueil.jpeg" alt="Poste informatique et tarifs BBRS Morphix IT Solutions">
-      </figure>
+      <div class="ph-badge-card">
+        <img src="image/logo.png?v=33" alt="Logo BBRS MORPHIX IT Solutions">
+        <div>
+          <b>Studio de devis en direct</b>
+          <small>Conversion FCFA, EUR et USD incluse</small>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ==================== TABLEAUX DE TARIFS MODIFIABLES ==================== -->
+  <!-- ==================== 2. SECTION IVOIRE : STUDIO TARIFS + REÇU COLLANT ==================== -->
   <section>
     <div class="wrap">
       <div class="tarif-controls">
         <nav class="jump" id="tarif-jump-nav" aria-label="Aller à une section">
-          <a href="#distance">Intervention à distance</a>
-          <a href="#site">Intervention sur site</a>
-          <a href="#international">Clients internationaux</a>
+          <a href="#distance">À distance</a>
+          <a href="#site">Sur place à Dakar</a>
+          <a href="#international">International</a>
           <a href="#forfaits">Forfaits mensuels</a>
+          <a href="#mon-recu">Mon reçu</a>
         </nav>
 
         <div class="tarif-tools-right">
@@ -46,14 +71,14 @@
             type="search"
             id="tarif-search"
             class="tarif-search"
-            placeholder="Rechercher une prestation..."
+            placeholder="Chercher une prestation..."
             aria-label="Rechercher une prestation"
           >
 
           <div class="currency-switch" role="group" aria-label="Choisir la monnaie">
             <button type="button" class="active" data-currency="FCFA">FCFA</button>
-            <button type="button" data-currency="EUR">EUR €</button>
-            <button type="button" data-currency="USD">USD $</button>
+            <button type="button" class="currency-btn" data-currency="EUR">EUR €</button>
+            <button type="button" class="currency-btn" data-currency="USD">USD $</button>
           </div>
 
           <button type="button" class="edit-mode-btn" id="btn-toggle-edit" hidden>
@@ -67,44 +92,61 @@
         <div class="admin-bar-top">
           <div>
             <strong>Modification des tarifs activée</strong>
-            <p>Changez directement les textes et les prix ci-dessous, puis cliquez sur Enregistrer.</p>
+            <p>Ajustez directement les textes et les prix ci-dessous, puis cliquez sur Enregistrer.</p>
           </div>
           <div class="admin-actions">
-            <button type="button" class="btn gold sm" id="btn-admin-save">Enregistrer</button>
-            <button type="button" class="btn sm ghost" id="btn-admin-export" style="color:#fff;border-color:rgba(255,255,255,0.35)">Télécharger tarifs-data.js</button>
-            <button type="button" class="btn sm ghost" id="btn-admin-reset" style="color:#fff;border-color:rgba(255,255,255,0.35)">Remettre à zéro</button>
-            <button type="button" class="btn sm ghost" id="btn-admin-close" style="color:#fff;border-color:rgba(255,255,255,0.35)">Fermer</button>
+            <button type="button" class="btn turquoise sm" id="btn-admin-save">Enregistrer</button>
+            <button type="button" class="btn sm ghost" id="btn-admin-export" style="color:#F4F5F0;border-color:rgba(244,245,240,0.26)">Télécharger tarifs-data.js</button>
+            <button type="button" class="btn sm ghost" id="btn-admin-reset" style="color:#F4F5F0;border-color:rgba(244,245,240,0.26)">Remettre à zéro</button>
+            <button type="button" class="btn sm ghost" id="btn-admin-close" style="color:#F4F5F0;border-color:rgba(244,245,240,0.26)">Fermer</button>
           </div>
         </div>
         <div class="admin-status-msg" id="admin-status-msg" role="status"></div>
       </div>
 
-      <!-- Tableaux dynamiques modifiables -->
-      <div id="tarifs-tables-root"></div>
+      <div class="tarif-studio-layout">
+        <div class="tarif-catalogue-col">
+          <div id="tarifs-tables-root"></div>
+          <div id="tarifs-plans-root"></div>
+        </div>
 
-      <!-- Forfaits mensuels dynamiques modifiables -->
-      <div id="tarifs-plans-root"></div>
+        <!-- Reçu visible en direct à côté des tableaux sur ordinateur -->
+        <aside id="mon-recu" class="receipt-anchor tarif-sticky-receipt" aria-label="Votre reçu d'estimation en temps réel">
+          <div id="quote-receipt-inline"></div>
+        </aside>
+      </div>
 
-      <!-- Offres ajoutées via Supabase si présentes -->
       <div class="plans" id="liste-tarifs" style="margin-top:2rem"></div>
       <div class="docs" id="liste-docs"></div>
-
-      <div style="margin-top:3rem">
-        <a class="btn gold" href="intervention.html">Demander un devis ou une intervention</a>
-      </div>
     </div>
   </section>
 </main>
 
-<!-- Barre flottante du simulateur de devis -->
-<div class="quote-drawer" id="quote-drawer" role="region" aria-label="Votre devis">
+<!-- Barre flottante sur tablette et téléphone pour accéder rapidement au reçu -->
+<div class="quote-drawer" id="quote-drawer" role="region" aria-label="Votre reçu de devis">
   <div class="qd-info">
     <strong id="qd-count">0 prestation choisie</strong>
-    <span id="qd-total">Estimation :</span>
+    <span id="qd-total">Prix final estimé :</span>
   </div>
   <div class="qd-actions">
-    <button type="button" class="btn sm ghost" id="qd-clear-btn" style="color:#fff;border-color:rgba(255,255,255,0.35)">Effacer</button>
-    <a class="btn gold sm" id="qd-submit-link" href="intervention.html">Demander ces prestations</a>
+    <button type="button" class="btn sm ghost" id="qd-open-receipt-btn" style="color:#F4F5F0;border-color:rgba(244,245,240,0.28);background:rgba(32,54,90,0.6)">
+      Voir mon reçu
+    </button>
+    <a class="btn turquoise sm" id="qd-submit-link" href="intervention.html?v=33">Valider ce devis</a>
+  </div>
+</div>
+
+<!-- Fenêtre modale du Reçu de devis complet -->
+<div class="bbrs-modal-backdrop" id="receipt-modal-backdrop" hidden>
+  <div class="bbrs-modal receipt-modal-shell" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-heading">
+    <div class="bbrs-modal-head no-print" style="margin-bottom:0.75rem">
+      <div>
+        <span class="eyebrow" style="margin-bottom:0.2rem">Récapitulatif instantané</span>
+        <h3 id="receipt-modal-heading" style="margin:0;font-size:1.15rem">Votre reçu d'estimation</h3>
+      </div>
+      <button type="button" class="bbrs-modal-close" id="close-receipt-modal" aria-label="Fermer">✕</button>
+    </div>
+    <div id="quote-receipt-modal-body"></div>
   </div>
 </div>
 
@@ -118,16 +160,16 @@
       </div>
       <button type="button" class="bbrs-modal-close" data-close-pin aria-label="Fermer">✕</button>
     </div>
-    <p style="font-size:0.92rem;margin-bottom:1rem">Entrez votre code personnel pour pouvoir modifier librement les prix, ajouter des lignes ou changer vos forfaits.</p>
+    <p style="font-size:0.93rem;margin-bottom:1rem">Entrez votre code personnel pour ajuster vos prix ou vos forfaits.</p>
     <form id="pin-form" style="padding:0">
       <label>
         Code personnel
         <input type="password" id="pin-input" placeholder="Entrez votre code" required autocomplete="off">
       </label>
-      <p id="pin-error" style="color:#F87171;font-size:0.85rem;min-height:1.1rem;margin:0"></p>
-      <div style="display:flex;gap:0.65rem;justify-content:flex-end">
+      <p id="pin-error" style="color:#B44242;font-size:0.85rem;min-height:1.1rem;margin:0"></p>
+      <div style="display:flex;gap:0.65rem;justify-content:flex-end;flex-wrap:wrap">
         <button type="button" class="btn sm ghost" data-close-pin>Annuler</button>
-        <button type="submit" class="btn sm">Valider</button>
+        <button type="submit" class="btn sm turquoise">Valider</button>
       </div>
     </form>
   </div>
@@ -136,11 +178,11 @@
 <footer id="site-footer"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="aws-config.js?v=33"></script>
 <script src="config.js"></script>
-<script src="layout.js?v=10"></script>
-<script src="aws-config.js"></script>
-<script src="app.js?v=11"></script>
-<script src="tarifs-data.js?v=10"></script>
-<script src="tarifs-manager.js?v=10"></script>
+<script src="layout.js?v=33"></script>
+<script src="app.js?v=33"></script>
+<script src="tarifs-data.js?v=33"></script>
+<script src="tarifs-manager.js?v=33"></script>
 </body>
 </html>

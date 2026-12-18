@@ -1,5 +1,5 @@
 /* ============================================================================
-   FOND.CSS : Arrière-plan Blanc Cassé reposant pour les yeux (sans éblouissement)
+   FOND.CSS (v19) : Arrière-plan Ivoire (#F4F5F0) chaleureux et reposant
    ============================================================================ */
 
 *, *::before, *::after {
@@ -9,15 +9,20 @@
 
 html, body {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 body {
-  font-family: var(--font-body);
-  color: var(--text-main);
-  background-color: var(--bg-base);
+  font-family: var(--body, 'Inter', system-ui, sans-serif);
+  color: var(--text-main, #111B35);
+  background-color: var(--bg-base, #F4F5F0);
   background-image:
-    radial-gradient(circle at 12% 8%, rgba(67, 56, 202, 0.045), transparent 38%),
-    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.05), transparent 40%);
-  line-height: 1.6;
+    radial-gradient(circle at 10% 8%, rgba(146, 153, 232, 0.045), transparent 36%),
+    radial-gradient(circle at 90% 14%, rgba(88, 171, 168, 0.04), transparent 38%);
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
 }
