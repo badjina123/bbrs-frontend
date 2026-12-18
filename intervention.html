@@ -3,57 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Demander une intervention BBRS Morphix IT Solutions</title>
-  <meta name="description" content="Envoyez votre demande d'intervention informatique, de devis ou de stage, emploi et collaboration à BBRS Morphix IT Solutions.">
-  <link rel="icon" type="image/png" href="image/favicon.png?v=5">
-  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=5">
-  <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="theme.css?v=10">
-  <link rel="stylesheet" href="extra.css?v=10">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Me contacter | Reve · BBRS MORPHIX IT Solutions</title>
+  <meta name="description" content="Échangez simplement avec Reve chez BBRS MORPHIX IT Solutions pour une intervention informatique, une validation de reçu de devis ou une proposition de stage, emploi ou collaboration.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=33">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="theme.css?v=33">
+  <link rel="stylesheet" href="extra.css?v=33">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-  <!-- ==================== EN-TÊTE ==================== -->
+  <!-- ==================== 1. EN-TÊTE BLEU NUIT & MORPHIX CONNECTION ==================== -->
   <section class="pagehead">
+    <div class="morphix-canvas" aria-hidden="true">
+      <svg viewBox="0 0 1440 360" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path class="mx-line-anim" d="M-20 285 C 330 225, 590 120, 935 175 C 1150 208, 1295 105, 1480 80" stroke="#58ABA8" stroke-opacity="0.24" stroke-width="1.1"/>
+        <circle cx="935" cy="175" r="3" fill="#9299E8" fill-opacity="0.65"/>
+      </svg>
+    </div>
+
     <div class="wrap ph-grid">
       <div>
-        <div class="eyebrow">Contact, devis et opportunités</div>
-        <h1>Demander une intervention</h1>
-        <p class="lead" style="margin-bottom:0">Expliquez-moi votre besoin ou votre proposition en trois étapes simples. Je reviens vers vous rapidement.</p>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="index.html?v=33">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <span>Me contacter</span>
+        </nav>
+        <div class="eyebrow">Échange direct et chaleureux</div>
+        <h1>Parlons simplement de votre besoin</h1>
+        <p class="lead" style="margin-bottom:0">
+          Expliquez-moi avec vos mots ce que vous souhaitez installer, sécuriser ou améliorer, ou partagez les détails d'une opportunité : je vous réponds personnellement très vite.
+        </p>
       </div>
 
       <div class="ph-badge-card">
-        <img src="image/logo.png?v=5" alt="Logo BBRS Morphix IT Solutions">
+        <img src="image/ma-photo.jpg?v=33" alt="Reve, votre interlocutrice chez BBRS MORPHIX IT Solutions">
         <div>
-          <b>Réponse rapide</b>
-          <small>Du lundi au samedi de 8h à 18h</small>
+          <b>Reve vous répond directement</b>
+          <small>Du lundi au samedi, de 8h à 18h</small>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FORMULAIRE EN 3 ÉTAPES + PHOTO ORDINATEUR ==================== -->
+  <!-- ==================== 2. SECTION IVOIRE : FORMULAIRE & CANAUX DIRECTS ==================== -->
   <section>
     <div class="wrap form-grid">
       <div class="window">
         <div class="bar">
-          <i></i><i></i><i></i>
-          <span>Nouveau message</span>
-        </div>
-
-        <div class="form-stepper" role="tablist" aria-label="Étapes du formulaire">
-          <button type="button" class="fs-item active" data-fstep-btn="1">1. Votre sujet</button>
-          <button type="button" class="fs-item" data-fstep-btn="2">2. Votre message</button>
-          <button type="button" class="fs-item" data-fstep-btn="3">3. Vos coordonnées</button>
+          <span>Écrivez-moi votre message</span>
+          <span class="bar-hint">Réponse rapide et personnelle</span>
         </div>
 
         <form id="form-demande">
-          <!-- Étape 1 -->
-          <div class="form-step-pane active" data-fstep-pane="1">
+          <div id="receipt-attached-banner" class="receipt-attached-banner" hidden>
+            <div>
+              <strong>Reçu de devis joint automatiquement :</strong> votre récapitulatif est pré-rempli dans le message ci-dessous. Renseignez simplement vos coordonnées pour me l'envoyer.
+            </div>
+          </div>
+
+          <div class="form-row-2">
             <label>
-              Objet de votre demande
+              Votre nom ou votre structure
+              <input name="nom" required autocomplete="name" placeholder="Exemple : Aminata Diallo ou Cabinet Kora">
+            </label>
+
+            <label>
+              Votre numéro de téléphone (ou WhatsApp)
+              <input name="telephone" type="tel" autocomplete="tel" placeholder="Exemple : +221 77 000 00 00">
+            </label>
+          </div>
+
+          <label>
+            Votre adresse e-mail
+            <input type="email" name="email" required autocomplete="email" placeholder="votre@email.com">
+          </label>
+
+          <div class="form-row-2">
+            <label>
+              Sujet principal
               <select name="prestation" id="champ-prestation">
                 <option value="Configuration du pare-feu (pfSense)">Configuration du pare-feu (pfSense)</option>
                 <option value="Supervision Zabbix, Wazuh ou Splunk">Supervision informatique (Zabbix, Wazuh ou Splunk)</option>
@@ -62,94 +98,60 @@
                 <option value="Installation ou assistance Linux">Installation ou assistance Linux</option>
                 <option value="Installation Windows, logiciels ou pilotes">Installation Windows, logiciels ou pilotes</option>
                 <option value="Réseau local, diagnostic, VPN ou assistance câblage">Réseau local, diagnostic, VPN ou assistance au câblage</option>
-                <option value="Forfait mensuel entreprise">Forfait mensuel entreprise</option>
+                <option value="Forfait mensuel entreprise">Suivi mensuel pour petite entreprise</option>
                 <option value="Création ou mise à jour de site web">Création ou mise à jour de site web</option>
                 <option value="Proposition de stage, emploi ou collaboration">Proposition de stage, d'emploi junior ou de collaboration</option>
-                <option value="Autre demande">Autre besoin ou demande de devis</option>
+                <option value="Autre demande">Autre question ou demande de devis</option>
               </select>
             </label>
 
             <label>
-              Mode souhaité
+              Modalité souhaitée
               <select name="mode" id="champ-mode">
                 <option value="À distance">À distance par Internet</option>
                 <option value="Sur site à Dakar">Sur place à Dakar</option>
                 <option value="Forfait mensuel">En forfait mensuel</option>
-                <option value="Entretien ou échange">Entretien ou échange professionnel</option>
+                <option value="Entretien ou échange">Simple échange ou entretien</option>
               </select>
             </label>
-
-            <div class="form-nav-btns" style="justify-content:flex-end">
-              <button type="button" class="btn" data-fnext="2">Étape suivante</button>
-            </div>
           </div>
 
-          <!-- Étape 2 -->
-          <div class="form-step-pane" data-fstep-pane="2">
-            <label>
-              Décrivez votre besoin ou votre proposition
-              <small>Indiquez simplement votre demande technique ou les détails du stage, poste ou projet proposé.</small>
-              <textarea name="message" rows="6" required placeholder="Bonjour, je vous contacte concernant..."></textarea>
-            </label>
+          <label>
+            Votre message
+            <small>Décrivez librement votre besoin informatique ou les détails du stage, de l'emploi ou de la collaboration proposée.</small>
+            <textarea name="message" rows="5" required placeholder="Bonjour Reve, je vous écris car j'aimerais..."></textarea>
+          </label>
 
-            <div class="form-nav-btns">
-              <button type="button" class="btn ghost sm" data-fnext="1">Retour</button>
-              <button type="button" class="btn" data-fnext="3">Étape suivante</button>
-            </div>
-          </div>
-
-          <!-- Étape 3 -->
-          <div class="form-step-pane" data-fstep-pane="3">
-            <div class="form-row-2">
-              <label>
-                Votre nom ou entreprise
-                <input name="nom" required autocomplete="name" placeholder="Votre nom ou structure">
-              </label>
-
-              <label>
-                Téléphone
-                <input name="telephone" autocomplete="tel" placeholder="Votre numéro">
-              </label>
-            </div>
-
-            <label>
-              Votre adresse e-mail
-              <input type="email" name="email" required autocomplete="email" placeholder="votre@email.com">
-            </label>
-
-            <div class="form-nav-btns">
-              <button type="button" class="btn ghost sm" data-fnext="2">Retour</button>
-              <button class="btn gold" type="submit">Envoyer le message</button>
-            </div>
+          <div class="form-submit-row">
+            <button class="btn turquoise" type="submit">Envoyer mon message</button>
+            <small class="form-reassure">Le tarif exact vous est toujours annoncé et confirmé avant toute intervention.</small>
           </div>
 
           <div id="msg" role="status" aria-live="polite"></div>
         </form>
       </div>
 
-      <!-- Photo d'assistance sur ordinateur + Contact direct -->
+      <!-- Contact direct humain -->
       <aside class="contact-side">
-        <figure class="side-photo-card">
-          <img src="image/illus-aide.jpg" alt="Assistance informatique sur ordinateur BBRS Morphix IT">
-        </figure>
-
         <div class="contact-box">
-          <h3>Me joindre directement</h3>
-          <p style="font-size:0.9rem;margin-bottom:1rem">Pour une prestation client comme pour une proposition de stage, d'emploi ou de collaboration :</p>
+          <h3>Vous préférez un échange direct ?</h3>
+          <p style="font-size:0.93rem;margin-bottom:1.05rem">
+            Que vous soyez particulier, dirigeant d'une entreprise ou recruteur, vous pouvez aussi me joindre directement :
+          </p>
 
           <div class="direct-channels">
             <a class="channel-link" href="https://wa.me/221769758927" target="_blank" rel="noopener">
               <div class="ch-ic" data-icon="whatsapp"></div>
               <div>
-                <b>WhatsApp</b>
-                <span>Écrire un message direct</span>
+                <b>WhatsApp direct</b>
+                <span>Idéal pour une réponse rapide</span>
               </div>
             </a>
 
             <a class="channel-link" href="tel:+221769758927">
               <div class="ch-ic" data-icon="phone"></div>
               <div>
-                <b>Téléphone</b>
+                <b>Par téléphone</b>
                 <span>+221 76 975 89 27</span>
               </div>
             </a>
@@ -157,38 +159,46 @@
             <a class="channel-link" href="mailto:bbrsmorphix@gmail.com">
               <div class="ch-ic" data-icon="mail"></div>
               <div>
-                <b>E-mail</b>
+                <b>Par e-mail</b>
                 <span>bbrsmorphix@gmail.com</span>
               </div>
             </a>
           </div>
         </div>
+
+        <figure class="human-scene-card">
+          <img src="image/infra-reseau.jpg?v=33" alt="Poste d'administration réseaux, pare-feu et supervision de serveurs à Dakar et à distance">
+          <figcaption>
+            <strong>À l'écoute de votre besoin</strong>
+            <span>Intervention soignée à Dakar ou à distance</span>
+          </figcaption>
+        </figure>
       </aside>
     </div>
   </section>
 
-  <!-- ==================== QUESTIONS FRÉQUENTES ==================== -->
-  <section class="section-alt">
+  <!-- ==================== 3. SECTION BLEU NUIT : QUESTIONS FRÉQUENTES ==================== -->
+  <section class="dark-band">
     <div class="wrap">
       <div class="sec-head center">
         <div class="eyebrow">Questions fréquentes</div>
-        <h2>Ce qu'il est utile de savoir</h2>
+        <h2>Pour vous répondre en toute clarté</h2>
       </div>
 
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Comment se passe une intervention à distance ?</summary>
-          <p>Lorsque votre appareil est relié à Internet, vous m'autorisez à prendre la main le temps de réaliser l'installation ou la configuration. Vous voyez tout en direct sur votre écran.</p>
+          <summary>Comment se déroule une intervention à distance ?</summary>
+          <p>Si votre ordinateur ou serveur dispose d'un accès Internet, vous m'autorisez temporairement à prendre la main pour réaliser l'installation ou le réglage. Vous suivez chaque étape en direct sur votre écran et gardez le contrôle à tout instant.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Êtes-vous disponible pour un stage, un emploi ou une collaboration ?</summary>
-          <p>Oui, tout à fait. En plus de mes prestations clients, je suis prête à intégrer une entreprise ou une équipe informatique en stage, en poste ou en collaboration à Dakar ou à distance.</p>
+          <summary>Connaît-on toujours le prix avant le début de l'intervention ?</summary>
+          <p>Oui, systématiquement. Vous pouvez composer votre reçu sur la page Tarifs ou m'écrire : je vous confirme toujours le montant précis avant de commencer.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Est-ce que je connais le tarif avant l'intervention ?</summary>
-          <p>Oui, toujours. Dès que vous m'expliquez votre besoin, je vous confirme le montant avant de commencer.</p>
+          <summary>Êtes-vous disponible pour rejoindre une équipe en entreprise ?</summary>
+          <p>Tout à fait. En parallèle de mes accompagnements, je suis ouverte à rejoindre une équipe informatique en stage, en premier emploi junior ou en collaboration technique, à Dakar ou à distance.</p>
         </details>
       </div>
     </div>
@@ -198,9 +208,9 @@
 <footer id="site-footer"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="aws-config.js?v=33"></script>
 <script src="config.js"></script>
-<script src="layout.js?v=10"></script>
-<script src="aws-config.js"></script>
-<script src="app.js?v=11"></script>
+<script src="layout.js?v=33"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 /* ============================================================================
    TARIFS-MANAGER.JS
-   Tableaux de tarifs modifiables, convertisseur de devise et simulateur de devis
+   Tableaux de tarifs modifiables, Convertisseur de devise et
+   Reçu d'estimation de devis détaillé avec calcul du prix final
    ============================================================================ */
 
 (function () {
@@ -11,6 +12,9 @@
 
   const rootTables = document.getElementById('tarifs-tables-root');
   const rootPlans = document.getElementById('tarifs-plans-root');
+  const inlineReceiptRoot = document.getElementById('quote-receipt-inline');
+  const modalReceiptBody = document.getElementById('quote-receipt-modal-body');
+  const receiptModalBackdrop = document.getElementById('receipt-modal-backdrop');
   if (!rootTables || !rootPlans) return;
 
   const esc = (s) =>
@@ -28,6 +32,14 @@
   let editMode = false;
   let devise = 'FCFA';
   let searchQuery = '';
+  let clientName = '';
+  const receiptRef =
+    'DEV-' +
+    new Date().getFullYear() +
+    '-' +
+    String(Math.floor(1000 + Math.random() * 9000));
+
+  /* selectedKeys : key -> { key, prestation, description, tarif, mode, qty } */
   const selectedKeys = new Map();
 
   function loadInitialData() {
@@ -39,16 +51,36 @@
           return parsed;
         }
       }
-    } catch (e) {
-      console.warn('Lecture locale ignorée :', e);
-    }
+    } catch (e) {}
     return clone(window.DEFAULT_TARIFS_DATA);
   }
 
-  async function syncFromSupabase() {
+  async function syncFromBackend() {
+    const awsBase = (window.AWS_CONFIG && window.AWS_CONFIG.API_URL)
+      ? window.AWS_CONFIG.API_URL.replace(/\/+$/, '')
+      : '';
+    if (awsBase) {
+      try {
+        const res = await fetch(`${awsBase}/tarifs`, { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json();
+          if (payload && payload.data && Array.isArray(payload.data.tables)) {
+            state = payload.data;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+            return;
+          }
+        }
+      } catch (e) {}
+    }
+
     if (typeof sb === 'undefined' || !sb) return;
     try {
-      const { data } = await sb.from('contenus').select('valeur').eq('cle', 'grille_tarifs_json').maybeSingle();
+      const { data } = await sb
+        .from('contenus')
+        .select('valeur')
+        .eq('cle', 'grille_tarifs_json')
+        .maybeSingle();
       if (data && data.valeur) {
         const remote = JSON.parse(data.valeur);
         if (remote && Array.isArray(remote.tables)) {
@@ -58,6 +90,22 @@
         }
       }
     } catch (e) {}
+  }
+
+  function fmtNum(n) {
+    return Math.round(n)
+      .toString()
+      .replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+
+  function convertFcfaAmount(fcfaValue) {
+    if (devise === 'EUR') {
+      return fmtNum(Math.max(1, Math.round(fcfaValue / EUR_RATE))) + ' €';
+    }
+    if (devise === 'USD') {
+      return fmtNum(Math.max(1, Math.round(fcfaValue / USD_RATE))) + ' $';
+    }
+    return fmtNum(fcfaValue) + ' FCFA';
   }
 
   function formatCurrencyText(raw) {
@@ -92,26 +140,140 @@
     };
   }
 
-  function parseFcfaBounds(tarifStr) {
-    if (!/FCFA/i.test(tarifStr)) return null;
-    const nums = (tarifStr.match(/\d[\d\s\u00A0]*/g) || [])
-      .map((n) => parseInt(n.replace(/[\s\u00A0]/g, ''), 10))
-      .filter((n) => !isNaN(n) && n >= 500);
-    if (!nums.length) return null;
-    if (nums.length === 1) return [nums[0], nums[0]];
-    return [Math.min(...nums), Math.max(...nums)];
+  /* Analyse un tarif (en FCFA ou en $) pour en extraire [minFcfa, maxFcfa] */
+  function parseItemBoundsFcfa(tarifStr) {
+    const raw = String(tarifStr || '');
+    if (/FCFA/i.test(raw)) {
+      const nums = (raw.match(/\d[\d\s\u00A0]*/g) || [])
+        .map((n) => parseInt(n.replace(/[\s\u00A0]/g, ''), 10))
+        .filter((n) => !isNaN(n) && n >= 500);
+      if (!nums.length) return null;
+      if (nums.length === 1) return [nums[0], nums[0], /partir/i.test(raw)];
+      return [Math.min(...nums), Math.max(...nums), false];
+    }
+    if (/\$/.test(raw)) {
+      const nums = (raw.match(/\d+/g) || [])
+        .map((n) => parseInt(n, 10))
+        .filter((n) => !isNaN(n) && n > 0);
+      if (!nums.length) return null;
+      const minUsd = Math.min(...nums);
+      const maxUsd = nums.length === 1 ? minUsd : Math.max(...nums);
+      return [Math.round(minUsd * USD_RATE), Math.round(maxUsd * USD_RATE), false];
+    }
+    return null;
   }
 
-  function fmtNum(n) {
-    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  function formatLineSubtotal(item) {
+    const qty = Math.max(1, Number(item.qty) || 1);
+    const b = parseItemBoundsFcfa(item.tarif);
+    if (!b) return 'Sur devis';
+    const min = b[0] * qty;
+    const max = b[1] * qty;
+    const isFrom = b[2];
+    if (min === max) {
+      return (isFrom ? 'Dès ' : '') + convertFcfaAmount(min);
+    }
+    const mid = Math.round((min + max) / 2);
+    return `${convertFcfaAmount(mid)} (de ${convertFcfaAmount(min)} à ${convertFcfaAmount(max)})`;
+  }
+
+  function computeReceiptTotals() {
+    let minTotal = 0;
+    let maxTotal = 0;
+    let totalUnits = 0;
+    let hasCustom = false;
+    let hasFrom = false;
+
+    selectedKeys.forEach((item) => {
+      const qty = Math.max(1, Number(item.qty) || 1);
+      totalUnits += qty;
+      const b = parseItemBoundsFcfa(item.tarif);
+      if (b) {
+        minTotal += b[0] * qty;
+        maxTotal += b[1] * qty;
+        if (b[2]) hasFrom = true;
+      } else {
+        hasCustom = true;
+      }
+    });
+
+    const midTotal = Math.round((minTotal + maxTotal) / 2);
+    let finalPriceDisplay = 'Sur devis personnalisé';
+    let rangeDetail = '';
+
+    if (minTotal > 0) {
+      if (minTotal === maxTotal) {
+        finalPriceDisplay = (hasFrom ? 'À partir de ' : '') + convertFcfaAmount(minTotal);
+        if (hasCustom) {
+          rangeDetail = 'Plus prestation(s) sur devis personnalisé';
+        } else {
+          rangeDetail = 'Montant fixe calculé selon votre sélection';
+        }
+      } else {
+        finalPriceDisplay = convertFcfaAmount(midTotal);
+        rangeDetail =
+          `Fourchette selon votre configuration : de ${convertFcfaAmount(minTotal)} à ${convertFcfaAmount(maxTotal)}` +
+          (hasCustom ? ' (+ élément sur devis)' : '');
+      }
+    }
+
+    return {
+      itemCount: selectedKeys.size,
+      totalUnits,
+      minTotal,
+      maxTotal,
+      midTotal,
+      hasCustom,
+      finalPriceDisplay,
+      rangeDetail
+    };
+  }
+
+  function buildPlainTextReceipt() {
+    const totals = computeReceiptTotals();
+    const dateStr = new Date().toLocaleDateString('fr-FR', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
+
+    const lines = [];
+    lines.push(`REÇU D'ESTIMATION DE DEVIS (${receiptRef})`);
+    lines.push(`Date : ${dateStr}`);
+    if (clientName.trim()) {
+      lines.push(`Client / Structure : ${clientName.trim()}`);
+    }
+    lines.push(`Devise : ${devise}`);
+    lines.push('');
+    lines.push('Prestations sélectionnées :');
+
+    selectedKeys.forEach((item, idx) => {
+      const qty = Math.max(1, Number(item.qty) || 1);
+      lines.push(
+        `* ${item.prestation} [${item.mode}] x${qty} : ${formatLineSubtotal(item)}`
+      );
+    });
+
+    lines.push('');
+    lines.push(`PRIX FINAL ESTIMÉ : ${totals.finalPriceDisplay}`);
+    if (totals.rangeDetail) {
+      lines.push(`(${totals.rangeDetail})`);
+    }
+    return lines.join('\n');
   }
 
   function renderJumpNav() {
     const jump = document.getElementById('tarif-jump-nav');
     if (!jump) return;
+    const shortLabels = {
+      distance: 'À distance',
+      site: 'Sur place à Dakar',
+      international: 'International'
+    };
     const links = [
-      ...state.tables.map((t) => `<a href="#${esc(t.id)}">${esc(t.titre)}</a>`),
-      `<a href="#forfaits">Forfaits mensuels</a>`
+      ...state.tables.map((t) => `<a href="#${esc(t.id)}">${esc(shortLabels[t.id] || t.titre)}</a>`),
+      `<a href="#forfaits">Forfaits mensuels</a>`,
+      `<a href="#mon-recu">Mon reçu (${selectedKeys.size})</a>`
     ];
     jump.innerHTML = links.join('');
   }
@@ -221,29 +383,30 @@
                     <th>Prestation</th>
                     <th>Description</th>
                     <th>Tarif indicatif</th>
-                    <th style="text-align:right">Sélection</th>
+                    <th style="text-align:right">Ajouter au reçu</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${filteredRows
                     .map((row) => {
-                      const key = `${sIdx}:${row._idx}`;
+                      const key = `tbl:${sIdx}:${row._idx}`;
                       const isSel = selectedKeys.has(key);
                       return `
                         <tr class="${isSel ? 'in-quote' : ''}">
                           <td data-label="Prestation">${esc(row.prestation)}</td>
                           <td data-label="Description">${esc(row.description)}</td>
                           <td class="px" data-label="Tarif">${esc(formatCurrencyText(row.tarif))}</td>
-                          <td class="act" data-label="Action">
+                          <td class="act" data-label="Devis">
                             <button
                               type="button"
                               class="tbl-btn ${isSel ? 'selected' : ''}"
                               data-quote-key="${key}"
                               data-prestation="${esc(row.prestation)}"
+                              data-description="${esc(row.description)}"
                               data-tarif="${esc(row.tarif)}"
                               data-mode="${esc(sec.mode || sec.titre)}"
                             >
-                              ${isSel ? 'Ajouté au devis' : 'Ajouter au devis'}
+                              ${isSel ? '✓ Inclus au reçu' : '+ Ajouter au reçu'}
                             </button>
                           </td>
                         </tr>
@@ -327,27 +490,37 @@
         <div class="bloc-head">
           <div>
             <h2>Forfaits mensuels pour entreprises</h2>
-            <p class="sub">Pour les structures qui veulent un suivi informatique régulier et un budget connu d'avance.</p>
+            <p class="sub">Pour les structures qui veulent un suivi informatique régulier et un budget fixe chaque mois.</p>
           </div>
         </div>
 
         <div class="plans">
           ${state.forfaits
-            .map((p) => {
+            .map((p, pIdx) => {
               const conv = formatPlanPrice(p.prix, p.unite);
-              const labelOffre = `Forfait ${p.nom} (${p.prix} ${p.unite})`;
+              const key = `plan:${pIdx}`;
+              const isSel = selectedKeys.has(key);
+              const rawTarif = /FCFA/i.test(p.unite) ? `${p.prix} FCFA` : p.prix;
               return `
                 <article class="plan ${p.star ? 'star' : ''}">
                   ${p.badge ? `<span class="plan-badge">${esc(p.badge)}</span>` : ''}
                   <h3>${esc(p.nom)}</h3>
                   ${p.sousTitre ? `<p class="plan-desc">${esc(p.sousTitre)}</p>` : ''}
                   <div class="big">${esc(conv.p)} <small>${esc(conv.u)}</small></div>
-                  <ul>
+                  <ul class="checks">
                     ${(p.avantages || []).map((a) => `<li>${esc(a)}</li>`).join('')}
                   </ul>
-                  <a class="btn ${p.star ? 'gold' : 'ghost'}" href="intervention.html?prestation=${encodeURIComponent(labelOffre)}&amp;mode=Forfait%20mensuel%20PME">
-                    Choisir le forfait ${esc(p.nom)}
-                  </a>
+                  <button
+                    type="button"
+                    class="btn ${isSel ? 'gold' : p.star ? 'gold' : 'ghost'}"
+                    data-plan-quote-key="${key}"
+                    data-prestation="${esc('Forfait mensuel ' + p.nom)}"
+                    data-description="${esc(p.sousTitre || '')}"
+                    data-tarif="${esc(rawTarif)}"
+                    data-mode="Forfait mensuel"
+                  >
+                    ${isSel ? '✓ Forfait inclus dans mon reçu' : '+ Choisir ce forfait pour mon reçu'}
+                  </button>
                 </article>
               `;
             })
@@ -359,56 +532,278 @@
     `;
   }
 
-  function updateQuoteDrawer() {
+  /* Génère le HTML du ticket / reçu de devis complet */
+  function buildReceiptCardHTML(contextId) {
+    const dateStr = new Date().toLocaleDateString('fr-FR', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
+
+    if (selectedKeys.size === 0) {
+      return `
+        <div class="receipt-empty-box">
+          <div class="receipt-empty-head">
+            <img src="image/logo.png?v=33" alt="Logo BBRS MORPHIX IT Solutions">
+            <div>
+              <strong>Votre reçu d'estimation apparaîtra ici</strong>
+              <p>Cliquez sur <b>« + Ajouter au reçu »</b> en face des prestations ou d'un forfait pour calculer automatiquement votre prix final estimé.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const totals = computeReceiptTotals();
+    const plainReceipt = buildPlainTextReceipt();
+    const contactHref = `intervention.html?recu=${encodeURIComponent(plainReceipt)}`;
+    const waHref = `https://wa.me/221769758927?text=${encodeURIComponent(
+      'Bonjour BBRS Morphix IT,\nVoici mon reçu de devis préparé sur votre site :\n\n' + plainReceipt
+    )}`;
+
+    const rowsHtml = Array.from(selectedKeys.values())
+      .map((item) => {
+        const qty = Math.max(1, Number(item.qty) || 1);
+        return `
+          <div class="receipt-line-item">
+            <div class="r-line-main">
+              <b>${esc(item.prestation)}</b>
+              <small>${esc(item.mode)} • Tarif unitaire : ${esc(formatCurrencyText(item.tarif))}</small>
+            </div>
+
+            <div class="r-line-controls no-print">
+              <button type="button" class="r-qty-btn" data-qty-delta="-1" data-item-key="${esc(item.key)}" aria-label="Diminuer la quantité">−</button>
+              <span class="r-qty-val">${qty}</span>
+              <button type="button" class="r-qty-btn" data-qty-delta="1" data-item-key="${esc(item.key)}" aria-label="Augmenter la quantité">+</button>
+            </div>
+
+            <div class="r-line-price">
+              <span class="print-only-qty">Qté : ${qty}</span>
+              <strong>${esc(formatLineSubtotal(item))}</strong>
+            </div>
+
+            <button type="button" class="r-remove-btn no-print" data-remove-key="${esc(item.key)}" title="Retirer du reçu" aria-label="Retirer ${esc(item.prestation)}">✕</button>
+          </div>
+        `;
+      })
+      .join('');
+
+    return `
+      <div class="receipt-ticket" id="printable-receipt-${esc(contextId)}">
+        <div class="receipt-header">
+          <div class="receipt-brand">
+            <img src="image/logo.png?v=33" alt="Logo BBRS MORPHIX IT Solutions">
+            <div>
+              <span class="receipt-badge">Reçu d'estimation de devis</span>
+              <h3>BBRS MORPHIX IT Solutions</h3>
+              <small>Dakar et à distance • +221 76 975 89 27 • bbrsmorphix@gmail.com</small>
+            </div>
+          </div>
+
+          <div class="receipt-meta">
+            <div><span>Référence :</span> <strong>${esc(receiptRef)}</strong></div>
+            <div><span>Date :</span> <strong>${esc(dateStr)}</strong></div>
+            <div><span>Devise :</span> <strong>${esc(devise)}</strong></div>
+          </div>
+        </div>
+
+        <div class="receipt-client-bar">
+          <label for="receipt-client-input-${esc(contextId)}">Établi pour (votre nom ou structure, facultatif) :</label>
+          <input
+            type="text"
+            id="receipt-client-input-${esc(contextId)}"
+            class="receipt-client-input"
+            data-client-name-input
+            value="${esc(clientName)}"
+            placeholder="Exemple : Entreprise Diop ou M. Ndiaye"
+          >
+        </div>
+
+        <div class="receipt-lines-wrap">
+          <div class="receipt-lines-head">
+            <span>Prestations choisies (${totals.itemCount})</span>
+            <span>Sous-total estimé</span>
+          </div>
+          ${rowsHtml}
+        </div>
+
+        <div class="receipt-total-box">
+          <div class="receipt-total-row">
+            <div>
+              <span class="receipt-total-lbl">Prix final estimé</span>
+              ${totals.rangeDetail ? `<small class="receipt-range-note">${esc(totals.rangeDetail)}</small>` : ''}
+            </div>
+            <strong class="receipt-final-amount">${esc(totals.finalPriceDisplay)}</strong>
+          </div>
+          <p class="receipt-disclaimer">
+            Ce reçu vous présente immédiatement le récapitulatif et l'estimation finale de votre sélection. Le montant exact définitif vous est toujours reconfirmé avant le début de l'intervention.
+          </p>
+        </div>
+
+        <div class="receipt-actions no-print">
+          <a class="btn gold" href="${esc(contactHref)}">Valider ce reçu et envoyer ma demande</a>
+          <a class="btn" href="${esc(waHref)}" target="_blank" rel="noopener">Envoyer ce reçu sur WhatsApp</a>
+          <button type="button" class="btn ghost sm" data-print-receipt>Imprimer ou enregistrer en PDF</button>
+          <button type="button" class="btn ghost sm" data-clear-receipt>Vider le reçu</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function updateQuoteUI() {
+    renderJumpNav();
+
+    if (inlineReceiptRoot) {
+      inlineReceiptRoot.innerHTML = editMode ? '' : buildReceiptCardHTML('inline');
+    }
+    if (modalReceiptBody && receiptModalBackdrop && !receiptModalBackdrop.hidden) {
+      modalReceiptBody.innerHTML = buildReceiptCardHTML('modal');
+      if (selectedKeys.size === 0) {
+        receiptModalBackdrop.hidden = true;
+      }
+    }
+
     const drawer = document.getElementById('quote-drawer');
     if (!drawer) return;
+
     if (editMode || selectedKeys.size === 0) {
       drawer.classList.remove('visible');
       return;
     }
 
-    let minSum = 0;
-    let maxSum = 0;
-    let hasCustom = false;
-    const names = [];
-
-    selectedKeys.forEach((item) => {
-      names.push(`${item.prestation} (${item.tarif})`);
-      const b = parseFcfaBounds(item.tarif);
-      if (b) {
-        minSum += b[0];
-        maxSum += b[1];
-      } else {
-        hasCustom = true;
-      }
-    });
-
-    let totalTxt = '';
-    if (minSum > 0) {
-      const rawRange =
-        minSum === maxSum
-          ? `${fmtNum(minSum)} FCFA`
-          : `De ${fmtNum(minSum)} à ${fmtNum(maxSum)} FCFA`;
-      totalTxt = `Estimation : ${formatCurrencyText(rawRange)}${hasCustom ? ' et prestations sur devis' : ''}`;
-    } else {
-      totalTxt = 'Estimation personnalisée sur devis';
-    }
+    const totals = computeReceiptTotals();
+    const plainReceipt = buildPlainTextReceipt();
 
     document.getElementById('qd-count').textContent =
-      `${selectedKeys.size} prestation${selectedKeys.size > 1 ? 's' : ''} choisie${selectedKeys.size > 1 ? 's' : ''}`;
-    document.getElementById('qd-total').textContent = totalTxt;
+      `Reçu (${totals.itemCount} prestation${totals.itemCount > 1 ? 's' : ''})`;
+    document.getElementById('qd-total').textContent =
+      `Prix final estimé : ${totals.finalPriceDisplay}`;
 
     const btnGo = document.getElementById('qd-submit-link');
-    btnGo.href = `intervention.html?selection=${encodeURIComponent(names.join(', '))}`;
+    if (btnGo) {
+      btnGo.href = `intervention.html?recu=${encodeURIComponent(plainReceipt)}`;
+    }
 
     drawer.classList.add('visible');
   }
 
   function renderAll() {
-    renderJumpNav();
     renderTables();
     renderPlans();
-    updateQuoteDrawer();
+    updateQuoteUI();
+  }
+
+  function toggleQuoteItem(key, itemData) {
+    if (selectedKeys.has(key)) {
+      selectedKeys.delete(key);
+    } else {
+      selectedKeys.set(key, {
+        key,
+        prestation: itemData.prestation,
+        description: itemData.description || '',
+        tarif: itemData.tarif,
+        mode: itemData.mode,
+        qty: 1
+      });
+    }
+    renderTables();
+    renderPlans();
+    updateQuoteUI();
+  }
+
+  /* Interactions sur les lignes et boutons du reçu (inline et modale) */
+  function handleReceiptInteractions(e) {
+    const qtyBtn = e.target.closest('[data-qty-delta]');
+    if (qtyBtn) {
+      const key = qtyBtn.dataset.itemKey;
+      const delta = Number(qtyBtn.dataset.qtyDelta);
+      const item = selectedKeys.get(key);
+      if (item) {
+        const nextQty = (Number(item.qty) || 1) + delta;
+        if (nextQty <= 0) {
+          selectedKeys.delete(key);
+          renderTables();
+          renderPlans();
+        } else {
+          item.qty = Math.min(50, nextQty);
+        }
+        updateQuoteUI();
+      }
+      return;
+    }
+
+    const removeBtn = e.target.closest('[data-remove-key]');
+    if (removeBtn) {
+      selectedKeys.delete(removeBtn.dataset.removeKey);
+      renderTables();
+      renderPlans();
+      updateQuoteUI();
+      return;
+    }
+
+    if (e.target.closest('[data-clear-receipt]')) {
+      selectedKeys.clear();
+      renderTables();
+      renderPlans();
+      updateQuoteUI();
+      return;
+    }
+
+    if (e.target.closest('[data-print-receipt]')) {
+      window.print();
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#quote-receipt-inline') || e.target.closest('#quote-receipt-modal-body')) {
+      handleReceiptInteractions(e);
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.matches('[data-client-name-input]')) {
+      clientName = e.target.value;
+      const totals = computeReceiptTotals();
+      const plainReceipt = buildPlainTextReceipt();
+      const contactHref = `intervention.html?recu=${encodeURIComponent(plainReceipt)}`;
+      const waHref = `https://wa.me/221769758927?text=${encodeURIComponent(
+        'Bonjour BBRS Morphix IT,\nVoici mon reçu de devis préparé sur votre site :\n\n' + plainReceipt
+      )}`;
+      document.querySelectorAll('[data-client-name-input]').forEach((inp) => {
+        if (inp !== e.target) inp.value = clientName;
+      });
+      document.querySelectorAll('.receipt-actions a.btn.gold').forEach((a) => {
+        a.href = contactHref;
+      });
+      document.querySelectorAll('.receipt-actions a.btn:not(.gold)').forEach((a) => {
+        a.href = waHref;
+      });
+      const btnGo = document.getElementById('qd-submit-link');
+      if (btnGo) btnGo.href = contactHref;
+    }
+  });
+
+  /* Ouverture de la modale du reçu complet depuis la barre flottante */
+  const openReceiptBtn = document.getElementById('qd-open-receipt-btn');
+  const closeReceiptBtn = document.getElementById('close-receipt-modal');
+
+  if (openReceiptBtn && receiptModalBackdrop && modalReceiptBody) {
+    openReceiptBtn.addEventListener('click', () => {
+      modalReceiptBody.innerHTML = buildReceiptCardHTML('modal');
+      receiptModalBackdrop.hidden = false;
+    });
+  }
+  if (closeReceiptBtn && receiptModalBackdrop) {
+    closeReceiptBtn.addEventListener('click', () => {
+      receiptModalBackdrop.hidden = true;
+    });
+  }
+  if (receiptModalBackdrop) {
+    receiptModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === receiptModalBackdrop) {
+        receiptModalBackdrop.hidden = true;
+      }
+    });
   }
 
   rootTables.addEventListener('input', (e) => {
@@ -429,18 +824,12 @@
   rootTables.addEventListener('click', (e) => {
     const quoteBtn = e.target.closest('[data-quote-key]');
     if (quoteBtn && !editMode) {
-      const key = quoteBtn.dataset.quoteKey;
-      if (selectedKeys.has(key)) {
-        selectedKeys.delete(key);
-      } else {
-        selectedKeys.set(key, {
-          prestation: quoteBtn.dataset.prestation,
-          tarif: quoteBtn.dataset.tarif,
-          mode: quoteBtn.dataset.mode
-        });
-      }
-      renderTables();
-      updateQuoteDrawer();
+      toggleQuoteItem(quoteBtn.dataset.quoteKey, {
+        prestation: quoteBtn.dataset.prestation,
+        description: quoteBtn.dataset.description,
+        tarif: quoteBtn.dataset.tarif,
+        mode: quoteBtn.dataset.mode
+      });
       return;
     }
 
@@ -473,9 +862,9 @@
     if (addRowBtn) {
       const sIdx = Number(addRowBtn.dataset.addRow);
       state.tables[sIdx].lignes.push({
-        prestation: "Nouvelle prestation",
-        description: "Description de la prestation",
-        tarif: "10 000 FCFA"
+        prestation: 'Nouvelle prestation',
+        description: 'Description de la prestation',
+        tarif: '10 000 FCFA'
       });
       renderTables();
       return;
@@ -495,16 +884,16 @@
       const id = 'categorie-' + (state.tables.length + 1);
       state.tables.push({
         id,
-        mode: "Sur devis",
-        titre: "Nouvelle catégorie",
-        sousTitre: "Description de cette catégorie de prestations.",
-        note: "",
+        mode: 'Sur devis',
+        titre: 'Nouvelle catégorie',
+        sousTitre: 'Description de cette catégorie de prestations.',
+        note: '',
         conditions: [],
         lignes: [
           {
-            prestation: "Nouvelle prestation",
+            prestation: 'Nouvelle prestation',
             description: "Détail de l'intervention",
-            tarif: "15 000 FCFA"
+            tarif: '15 000 FCFA'
           }
         ]
       });
@@ -526,23 +915,37 @@
       state.forfaits[pIdx].star = t.checked;
       renderPlans();
     } else if (f === 'avantages') {
-      state.forfaits[pIdx].avantages = t.value.split('\n').map((x) => x.trim()).filter(Boolean);
+      state.forfaits[pIdx].avantages = t.value
+        .split('\n')
+        .map((x) => x.trim())
+        .filter(Boolean);
     } else {
       state.forfaits[pIdx][f] = t.value;
     }
   });
 
   rootPlans.addEventListener('click', (e) => {
+    const planQuoteBtn = e.target.closest('[data-plan-quote-key]');
+    if (planQuoteBtn && !editMode) {
+      toggleQuoteItem(planQuoteBtn.dataset.planQuoteKey, {
+        prestation: planQuoteBtn.dataset.prestation,
+        description: planQuoteBtn.dataset.description,
+        tarif: planQuoteBtn.dataset.tarif,
+        mode: planQuoteBtn.dataset.mode
+      });
+      return;
+    }
+
     if (!editMode) return;
     if (e.target.closest('#btn-add-plan')) {
       state.forfaits.push({
-        nom: "Nouveau forfait",
-        sousTitre: "Description courte",
-        prix: "75 000",
-        unite: "FCFA par mois",
-        badge: "",
+        nom: 'Nouveau forfait',
+        sousTitre: 'Description courte',
+        prix: '75 000',
+        unite: 'FCFA par mois',
+        badge: '',
         star: false,
-        avantages: ["Assistance incluse", "Suivi régulier", "Du lundi au samedi"]
+        avantages: ['Assistance incluse', 'Suivi régulier', 'Du lundi au samedi']
       });
       renderPlans();
       return;
@@ -569,20 +972,9 @@
       document.querySelectorAll('[data-currency]').forEach((b) =>
         b.classList.toggle('active', b === btn)
       );
-      renderTables();
-      renderPlans();
-      updateQuoteDrawer();
+      renderAll();
     });
   });
-
-  const clearQuoteBtn = document.getElementById('qd-clear-btn');
-  if (clearQuoteBtn) {
-    clearQuoteBtn.addEventListener('click', () => {
-      selectedKeys.clear();
-      renderTables();
-      updateQuoteDrawer();
-    });
-  }
 
   const btnToggleEdit = document.getElementById('btn-toggle-edit');
   const adminBar = document.getElementById('admin-tarif-bar');
@@ -604,7 +996,11 @@
 
   if (btnToggleEdit) {
     const params = new URLSearchParams(location.search);
-    if (params.get('admin') === '1' || params.get('edit') === '1' || sessionStorage.getItem('bbrs_admin_pin')) {
+    if (
+      params.get('admin') === '1' ||
+      params.get('edit') === '1' ||
+      sessionStorage.getItem('bbrs_admin_pin')
+    ) {
       btnToggleEdit.hidden = false;
     }
     btnToggleEdit.addEventListener('click', () => {
@@ -649,13 +1045,33 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
     let msg = 'Vos nouveaux tarifs sont bien enregistrés.';
+    const awsBase = (window.AWS_CONFIG && window.AWS_CONFIG.API_URL)
+      ? window.AWS_CONFIG.API_URL.replace(/\/+$/, '')
+      : '';
+    const bearerTok = localStorage.getItem('bbrs_aws_session_token') || '';
+    if (awsBase && bearerTok) {
+      try {
+        const r = await fetch(`${awsBase}/tarifs`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + bearerTok
+          },
+          body: JSON.stringify(state)
+        });
+        if (r.ok) {
+          msg = 'Vos nouveaux tarifs sont enregistrés sur votre backend AWS.';
+        }
+      } catch (err) {}
+    }
+
     if (typeof sb !== 'undefined' && sb) {
       try {
         const { error } = await sb
           .from('contenus')
           .upsert({ cle: 'grille_tarifs_json', valeur: JSON.stringify(state) });
         if (!error) {
-          msg = 'Vos nouveaux tarifs sont enregistrés et mis en ligne sur Supabase.';
+          msg = 'Vos nouveaux tarifs sont enregistrés et mis en ligne.';
         }
       } catch (err) {}
     }
@@ -710,5 +1126,5 @@
   }
 
   renderAll();
-  syncFromSupabase();
+  syncFromBackend();
 })();
