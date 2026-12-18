@@ -1,60 +1,393 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBRS_Morphix-it | À propos de moi</title>
-<link rel="icon" href="image/logo.png">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="extra.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>À propos de moi | Reve · BBRS MORPHIX IT Solutions</title>
+  <meta name="description" content="Découvrez le parcours de Reve chez BBRS MORPHIX IT Solutions : licence et master en réseaux informatiques, déploiement AWS et infrastructure physique, systèmes et Splunk.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=33">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="theme.css?v=33">
+  <link rel="stylesheet" href="extra.css?v=33">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-<section class="pagehead"><div class="wrap ph-grid">
-  <div>
-    <h1>À propos de moi</h1>
-    <p class="lead">Ingénieur en réseaux et systèmes informatiques, à votre service à Dakar, sur site ou à distance.</p>
-  </div>
-  <div class="stage mini"><div class="blob"></div><div class="doodle" data-icon="chip"></div></div>
-</div></section>
-
-<section><div class="wrap about-grid">
-  <figure class="polaroid">
-    <img data-img="photo_profil" src="image/reve.jpg" alt="Portrait">
-    <figcaption>BBRS_Morphix-it</figcaption>
-  </figure>
-
-  <div class="prose">
-    <p>Je suis ingénieur en réseaux et systèmes informatiques, passionné par les technologies, l'administration des infrastructures informatiques et la résolution des problèmes techniques.</p>
-    <p>Grâce à ma formation et à mes expériences pratiques, j'ai développé des compétences dans l'administration des systèmes Windows et Linux, la configuration des réseaux informatiques, la gestion des serveurs, la supervision des infrastructures et le dépannage informatique.</p>
-
-    <div class="chips" aria-label="Technologies maîtrisées">
-      <span>Windows Server</span><span>Active Directory</span><span>Linux</span><span>Zabbix</span><span>Wazuh</span><span>pfSense</span>
+  <!-- ==================== 1. EN-TÊTE BLEU NUIT & SIGNATURE MORPHIX ==================== -->
+  <section class="pagehead">
+    <div class="morphix-canvas" aria-hidden="true">
+      <svg viewBox="0 0 1440 360" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path class="mx-line-anim" d="M-20 290 C 310 240, 560 110, 920 175 C 1140 215, 1290 110, 1480 75" stroke="#58ABA8" stroke-opacity="0.24" stroke-width="1.1"/>
+        <circle cx="920" cy="175" r="3" fill="#9299E8" fill-opacity="0.65"/>
+      </svg>
     </div>
 
-    <p>Mon objectif est d'accompagner les particuliers, les entrepreneurs et les petites entreprises dans la gestion, l'amélioration et la sécurisation de leur environnement informatique.</p>
-    <p>Je propose des prestations informatiques adaptées aux besoins de chaque client, aussi bien à distance que sur site, avec une approche basée sur la qualité du service, la fiabilité et la satisfaction du client.</p>
-  </div>
-</div></section>
+    <div class="wrap">
+      <div class="ph-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="index.html?v=33">Accueil</a>
+            <span aria-hidden="true">/</span>
+            <span>À propos</span>
+          </nav>
+          <div class="eyebrow">Mon parcours</div>
+          <h1>À propos de moi</h1>
+          <p class="lead" style="margin-bottom:0">
+            De mes premiers labs en licence jusqu'au master, guidée par la curiosité des réseaux d'entreprise, l'esprit d'équipe et l'envie constante d'apprendre.
+          </p>
+        </div>
 
-<section><div class="wrap">
-  <h2>Ma façon de travailler</h2>
-  <div class="tiles" style="margin-top:2rem">
-    <div class="card"><div class="ic" data-icon="tools"></div><h3>Fiable</h3><p>Un diagnostic clair, puis une solution qui dure.</p></div>
-    <div class="card"><div class="ic" data-icon="shield"></div><h3>Sécurisé</h3><p>Vos données et votre réseau protégés.</p></div>
-    <div class="card"><div class="ic" data-icon="cloud"></div><h3>Flexible</h3><p>À distance ou sur site, selon votre besoin.</p></div>
-  </div>
-  <div style="margin-top:3rem"><a class="btn" href="intervention.html">Demander une intervention</a></div>
-</div></section>
+        <figure class="ph-photo-card">
+          <img src="image/infra-reseau.jpg?v=33" alt="Environnement réseaux, commutateur, terminal Linux et supervision de serveurs chez BBRS MORPHIX IT Solutions">
+        </figure>
+      </div>
+
+      <div class="milestone-strip" aria-label="Repères de parcours">
+        <div class="milestone-pill">
+          <span>Diplômes · ISI Dakar</span>
+          <strong>Licence (2023) &amp; Master (2025)</strong>
+        </div>
+        <div class="milestone-pill">
+          <span>Stages réalisés</span>
+          <strong>Insersite (France) &amp; Emedia Invest</strong>
+        </div>
+        <div class="milestone-pill">
+          <span>Mémoires &amp; Certificat</span>
+          <strong>LAN sécurisé, ADCS &amp; Azure</strong>
+        </div>
+        <div class="milestone-pill">
+          <span>Disponibilité</span>
+          <strong>Dakar et interventions à distance</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SECTION IVOIRE : MON HISTOIRE (TEXTE OFFICIEL DE REVE) ==================== -->
+  <section>
+    <div class="wrap founder-grid">
+      <div>
+        <figure class="portrait-stage on-light">
+          <div class="portrait-back-accent" aria-hidden="true"></div>
+          <svg class="portrait-orbit-svg mx-float-slow" viewBox="0 0 420 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 156 C 20 72, 86 14, 174 14" stroke="#20365A" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="4 5"/>
+            <path d="M402 268 C 402 362, 338 432, 240 448" stroke="#58ABA8" stroke-opacity="0.45" stroke-width="1.2"/>
+            <circle cx="20" cy="156" r="3.5" fill="#58ABA8"/>
+            <circle cx="396" cy="306" r="3.2" fill="#9299E8"/>
+          </svg>
+          <div class="portrait-sculpted-card">
+            <img data-img="photo_profil" src="image/ma-photo.jpg?v=33" alt="Portrait de Reve, BBRS MORPHIX IT Solutions">
+          </div>
+          <figcaption class="portrait-floating-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Reve · BBRS MORPHIX IT</strong>
+              <small>Réseaux informatiques, systèmes et supervision</small>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div>
+        <div class="morphix-divider" aria-hidden="true">
+          <span class="morphix-divider-dot"></span>
+          <span class="morphix-divider-line"></span>
+          <span class="morphix-divider-ring"></span>
+        </div>
+        <div class="eyebrow">Mon histoire</div>
+        <h2>Comprendre, pratiquer et progresser chaque jour</h2>
+
+        <p style="font-size:1.04rem;line-height:1.8;margin-top:1.05rem;margin-bottom:1.15rem">
+          Dès ma licence en réseaux informatiques, une question ne me quittait pas : comment fonctionne réellement un réseau d'entreprise, et avec quels outils ? Pour y répondre, j'ai multiplié les projets et les labs.
+        </p>
+
+        <p style="font-size:1.04rem;line-height:1.8;margin-bottom:1.15rem">
+          Mon stage en deuxième année a été un déclic. Sans encadrant pour nous guider, mon équipe et moi avons dû chercher nos propres solutions : déployer d'abord le réseau sur le cloud AWS, puis le migrer vers une infrastructure physique, tout en accompagnant à distance un autre stagiaire. J'y ai appris l'esprit d'équipe, le savoir-faire, le savoir-être, et comment me démarquer.
+        </p>
+
+        <p style="font-size:1.04rem;line-height:1.8;margin-bottom:1.45rem">
+          Depuis, j'ai poursuivi avec un master et des labs toujours plus proches de la réalité des entreprises. Je travaille chaque jour sur des systèmes, j'apprends de nouveaux outils comme Splunk, et je sais qu'il me reste beaucoup à découvrir. C'est justement ce qui me motive : je me donne toujours la priorité à l'apprentissage.
+        </p>
+
+        <div class="slogan-quote-card" style="margin-bottom:1.65rem">
+          <small>Ma devise au quotidien</small>
+          <blockquote>« En informatique, on ne peut pas tout connaître, mais on peut tout apprendre. »</blockquote>
+        </div>
+
+        <div class="cta-row" style="margin-bottom:0">
+          <a class="btn sm turquoise" href="portfolio.html?v=33">Voir mon portfolio technique</a>
+          <a class="btn sm ghost" href="documents.html?v=33">Consulter mes supports Word et PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. PARCOURS & COMPÉTENCES DÉFILANT ÉTAPE PAR ÉTAPE ==================== -->
+  <section class="skills-compact-sec" id="competences">
+    <div class="wrap">
+      <div class="skills-pavilion" data-ps-deck>
+        <svg class="skills-pavilion-motif" viewBox="0 0 260 120" fill="none" aria-hidden="true">
+          <path d="M12 108 C 78 96, 128 38, 248 18" stroke="#58ABA8" stroke-opacity="0.26" stroke-width="1.15"/>
+          <circle cx="146" cy="54" r="3" fill="#58ABA8" fill-opacity="0.75"/>
+          <circle cx="212" cy="27" r="2.5" fill="#9299E8" fill-opacity="0.65"/>
+        </svg>
+
+        <div class="skills-pavilion-head">
+          <div>
+            <span class="skills-kicker"><i></i> Parcours académique, stages et compétences</span>
+            <h2>Une formation orientée réseaux et systèmes informatiques</h2>
+          </div>
+          <p>Mon parcours académique et mes stages m'ont permis d'acquérir des connaissances solides en réseaux informatiques, administration des systèmes et infrastructures informatiques.</p>
+        </div>
+
+        <!-- Barre de navigation étape par étape + défilement automatique doux -->
+        <div class="ps-stepper-bar">
+          <div class="ps-step-tabs" role="tablist" aria-label="Étapes du parcours et compétences">
+            <button type="button" class="ps-step-tab is-active" role="tab" aria-selected="true" data-ps-tab="0">
+              <span>01</span> Licence Réseau
+            </button>
+            <button type="button" class="ps-step-tab" role="tab" aria-selected="false" data-ps-tab="1">
+              <span>02</span> Stage Emedia
+            </button>
+            <button type="button" class="ps-step-tab" role="tab" aria-selected="false" data-ps-tab="2">
+              <span>03</span> Stage Insersite
+            </button>
+            <button type="button" class="ps-step-tab" role="tab" aria-selected="false" data-ps-tab="3">
+              <span>04</span> Master &amp; Azure
+            </button>
+            <button type="button" class="ps-step-tab" role="tab" aria-selected="false" data-ps-tab="4">
+              <span>05</span> Compétences
+            </button>
+          </div>
+
+          <div class="ps-step-controls">
+            <span class="ps-step-counter" data-ps-counter>01 / 05</span>
+            <button type="button" class="ps-nav-btn" data-ps-prev aria-label="Étape précédente">&#8592;</button>
+            <button type="button" class="ps-nav-btn" data-ps-next aria-label="Étape suivante">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="ps-progress-rail" aria-hidden="true">
+          <span class="ps-progress-fill" data-ps-progress></span>
+        </div>
+
+        <!-- Scène compacte : une seule étape affichée à la fois -->
+        <div class="ps-stage-viewport">
+          <!-- ÉTAPE 01 : Licence en Réseau Informatique -->
+          <article class="ps-slide is-active" role="tabpanel" data-ps-slide="0">
+            <div class="ps-slide-grid">
+              <div class="ps-slide-main">
+                <span class="ps-date">2023 · ISI Dakar</span>
+                <h3>Licence en Réseau Informatique</h3>
+                <p>Étude approfondie des réseaux informatiques : adressage TCP/IP, configuration des équipements réseau, architecture des réseaux locaux et sécurisation des infrastructures.</p>
+                <div class="ps-memoire-chip">
+                  <strong>Mémoire de fin d'études : « Mise en place d'un réseau LAN sécurisé »</strong>
+                  <span>Approfondissement de la conception, de l'organisation et de la sécurisation d'un réseau local.</span>
+                </div>
+              </div>
+
+              <div class="ps-slide-side">
+                <h4 class="ps-subhead">Connaissances pratiques développées dès la Licence</h4>
+                <ul class="ps-foundations-list">
+                  <li><i></i><span>Adressage et configuration TCP/IP</span></li>
+                  <li><i></i><span>Administration Windows Server</span></li>
+                  <li><i></i><span>Environnement Linux</span></li>
+                  <li><i></i><span>Configuration et découverte de pfSense</span></li>
+                  <li class="is-wide"><i></i><span>Architecture et fonctionnement des réseaux locaux</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ÉTAPE 02 : Stage Emedia Invest -->
+          <article class="ps-slide" role="tabpanel" data-ps-slide="1" hidden>
+            <div class="ps-slide-grid">
+              <div class="ps-slide-main">
+                <span class="ps-date">Fév. à mai 2024 · Dakar</span>
+                <h3>Stage Réseau et Système · Emedia Invest</h3>
+                <p>Assistance à la maintenance du système et du réseau, configuration, dépannage des postes et rédaction des procédures techniques au sein de l'équipe.</p>
+              </div>
+
+              <div class="ps-slide-side">
+                <h4 class="ps-subhead">Missions pratiquées sur le terrain</h4>
+                <ul class="ps-foundations-list">
+                  <li><i></i><span>Maintenance du réseau local et des accès</span></li>
+                  <li><i></i><span>Configuration et préparation des postes</span></li>
+                  <li><i></i><span>Dépannage utilisateurs au quotidien</span></li>
+                  <li><i></i><span>Rédaction de procédures techniques claires</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ÉTAPE 03 : Stage Insersite -->
+          <article class="ps-slide" role="tabpanel" data-ps-slide="2" hidden>
+            <div class="ps-slide-grid">
+              <div class="ps-slide-main">
+                <span class="ps-date">Fév. à juin 2025 · France</span>
+                <h3>Stage Réseaux et Systèmes · Insersite</h3>
+                <p>Déploiement en équipe de serveurs Windows Server (cloud Microsoft Azure puis physique à distance), supervision Zabbix et Grafana, et pare-feu pfSense.</p>
+              </div>
+
+              <div class="ps-slide-side">
+                <h4 class="ps-subhead">Environnements mis en oeuvre</h4>
+                <ul class="ps-foundations-list">
+                  <li><i></i><span>Serveurs Windows Server sur Microsoft Azure</span></li>
+                  <li><i></i><span>Migration et administration physique à distance</span></li>
+                  <li><i></i><span>Supervision Zabbix et tableaux Grafana</span></li>
+                  <li><i></i><span>Filtrage et règles sur pare-feu pfSense</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ÉTAPE 04 : Master Réseaux et Systèmes & Certificat Microsoft Azure -->
+          <article class="ps-slide" role="tabpanel" data-ps-slide="3" hidden>
+            <div class="ps-slide-grid">
+              <div class="ps-slide-main">
+                <span class="ps-date">2025 · ISI Dakar</span>
+                <h3>Master Réseaux et Systèmes &amp; Certificat Microsoft Azure</h3>
+                <p>Approfondissement en infrastructures et sécurité, avec labs pratiques sous GNS3, pfSense, Wazuh, Suricata et Splunk.</p>
+                <div class="ps-memoire-chip">
+                  <strong>Mémoire de Master 2 : Sécurisation d'ADCS</strong>
+                  <span>Correction en laboratoire de 16 vulnérabilités Active Directory Certificate Services.</span>
+                </div>
+              </div>
+
+              <div class="ps-slide-side">
+                <h4 class="ps-subhead">Laboratoires &amp; certification</h4>
+                <ul class="ps-foundations-list">
+                  <li><i></i><span>Certificat Microsoft Azure</span></li>
+                  <li><i></i><span>Maquettes d'infrastructures sous GNS3</span></li>
+                  <li><i></i><span>Détection et journaux : Wazuh, Suricata, Splunk</span></li>
+                  <li><i></i><span>Durcissement Active Directory &amp; ADCS</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- ÉTAPE 05 : Synthèse des 6 pôles de compétences actuelles -->
+          <article class="ps-slide" role="tabpanel" data-ps-slide="4" hidden>
+            <h4 class="ps-subhead" style="margin-bottom:0.85rem">Mes compétences techniques aujourd'hui</h4>
+            <div class="skills-compact-grid">
+              <article class="skill-compact-card">
+                <div class="skill-compact-top">
+                  <span class="skill-compact-ic" data-icon="shield"></span>
+                  <h4>Réseaux &amp; Pare-feu</h4>
+                </div>
+                <div class="skill-compact-pills">
+                  <span>pfSense</span>
+                  <span>VLAN &amp; routage</span>
+                  <span>DNS / DHCP</span>
+                  <span>VPN</span>
+                </div>
+              </article>
+
+              <article class="skill-compact-card">
+                <div class="skill-compact-top">
+                  <span class="skill-compact-ic" data-icon="server"></span>
+                  <h4>Windows Server</h4>
+                </div>
+                <div class="skill-compact-pills">
+                  <span>Active Directory</span>
+                  <span>ADCS &amp; GPO</span>
+                  <span>Sauvegarde</span>
+                </div>
+              </article>
+
+              <article class="skill-compact-card">
+                <div class="skill-compact-top">
+                  <span class="skill-compact-ic" data-icon="activity"></span>
+                  <h4>Supervision &amp; Sécurité</h4>
+                </div>
+                <div class="skill-compact-pills">
+                  <span>Zabbix &amp; Grafana</span>
+                  <span>Wazuh</span>
+                  <span>Splunk</span>
+                </div>
+              </article>
+
+              <article class="skill-compact-card">
+                <div class="skill-compact-top">
+                  <span class="skill-compact-ic" data-icon="chip"></span>
+                  <h4>Linux &amp; Scripts</h4>
+                </div>
+                <div class="skill-compact-pills">
+                  <span>Ubuntu &amp; Debian</span>
+                  <span>Bash</span>
+                  <span>PowerShell</span>
+                </div>
+              </article>
+
+              <article class="skill-compact-card">
+                <div class="skill-compact-top">
+                  <span class="skill-compact-ic" data-icon="cloud"></span>
+                  <h4>Cloud &amp; Virtualisation</h4>
+                </div>
+                <div class="skill-compact-pills">
+                  <span>Microsoft Azure</span>
+                  <span>GNS3</span>
+                  <span>VMware &amp; VirtualBox</span>
+                </div>
+              </article>
+
+              <article class="skill-compact-card">
+                <div class="skill-compact-top">
+                  <span class="skill-compact-ic" data-icon="globe"></span>
+                  <h4>Postes, Web &amp; Supports</h4>
+                </div>
+                <div class="skill-compact-pills">
+                  <span>Postes Windows / Linux</span>
+                  <span>Sites vitrines</span>
+                  <span>Word &amp; PDF</span>
+                </div>
+              </article>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SECTION IVOIRE : OPPORTUNITÉS EN ENTREPRISE ==================== -->
+  <section class="opportunites-sec" id="opportunites">
+    <div class="wrap">
+      <div class="opportunity-box">
+        <span class="opportunity-badge"><i></i> Prête à relever de nouveaux défis</span>
+        <h3>Ouverte à un stage, un emploi ou une collaboration</h3>
+        <p>
+          Vous recherchez une personne sérieuse, curieuse et impliquée pour renforcer votre équipe informatique ? J'apporte mes connaissances académiques, mes projets pratiques, mon esprit d'équipe et ma volonté d'apprendre vite sur vos outils.
+        </p>
+
+        <div class="opportunity-pills">
+          <span>Stage de fin d'études ou perfectionnement</span>
+          <span>Premier emploi junior (systèmes, réseaux ou supervision)</span>
+          <span>Mission ponctuelle à Dakar ou à distance</span>
+        </div>
+
+        <div class="cta-row" style="margin-bottom:0">
+          <a class="btn turquoise" href="intervention.html?contexte=recrutement">Me contacter pour une opportunité</a>
+          <a class="btn ghost" href="documents.html?v=33">Voir mes documents publiés</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="site-footer"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="aws-config.js?v=33"></script>
 <script src="config.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
+<script src="layout.js?v=33"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>

@@ -1,70 +1,317 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBRS_Morphix-it | Accueil</title>
-<link rel="icon" href="image/logo.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>BBRS MORPHIX IT Solutions | Reve · Réseaux, Systèmes et Solutions IT</title>
+  <meta name="description" content="Bienvenue chez BBRS MORPHIX IT Solutions ! Je suis Reve, diplômée en réseaux et systèmes informatiques : solutions et accompagnement en serveurs, pare-feu pfSense, Linux et supervision à Dakar et à distance.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=33">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="theme.css?v=33">
+  <link rel="stylesheet" href="extra.css?v=33">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <h1 data-key="hero_titre">L'informatique qui marche, expliquée simplement.</h1>
-    <p class="lead" data-key="hero_texte">BBRS_Morphix-it dépanne, sécurise et fait évoluer vos équipements et vos outils numériques, chez vous ou à distance.</p>
-    <div class="cta-row">
-      <a class="btn" href="intervention.html">Demander une intervention</a>
-      <a class="btn ghost" href="portfolio.html">Voir mes réalisations</a>
+  <!-- ==================== 1. HERO AÉRÉ + PHOTO & DEVISE DE REVE ==================== -->
+  <section class="hero">
+    <div class="morphix-canvas" aria-hidden="true">
+      <svg viewBox="0 0 1440 720" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path d="M-80 580 C 240 530, 420 310, 780 370 C 1060 416, 1210 195, 1520 140" stroke="#20365A" stroke-width="1.3"/>
+        <path class="mx-line-anim" d="M-40 625 C 300 560, 490 355, 830 395 C 1110 429, 1250 235, 1500 180" stroke="#58ABA8" stroke-opacity="0.32" stroke-width="1.15"/>
+        <line x1="780" y1="370" x2="940" y2="215" stroke="#9299E8" stroke-opacity="0.20" stroke-width="1"/>
+        <line x1="940" y1="215" x2="1180" y2="170" stroke="#58ABA8" stroke-opacity="0.24" stroke-width="1"/>
+        <circle cx="940" cy="215" r="54" stroke="#20365A" stroke-width="1"/>
+        <circle cx="940" cy="215" r="22" stroke="#9299E8" stroke-opacity="0.20" stroke-width="1" stroke-dasharray="3 4"/>
+        <circle cx="210" cy="130" r="84" stroke="#20365A" stroke-opacity="0.6" stroke-width="1"/>
+        <circle cx="780" cy="370" r="3.5" fill="#58ABA8" fill-opacity="0.76"/>
+        <circle cx="940" cy="215" r="3" fill="#9299E8" fill-opacity="0.72"/>
+        <circle cx="1180" cy="170" r="4" fill="#58ABA8" fill-opacity="0.62"/>
+      </svg>
     </div>
 
-    <div class="engagements">
-      <div class="eng">
-        <div class="ic" data-icon="cloud"></div>
-        <div><b>Sur site ou à distance</b><span>À Dakar et en ligne</span></div>
-      </div>
-      <div class="eng">
-        <div class="ic" data-icon="tag"></div>
-        <div><b>Prix annoncés d'avance</b><span>Confirmés avant toute intervention</span></div>
-      </div>
-      <div class="eng">
-        <div class="ic" data-icon="shield"></div>
-        <div><b>Particuliers et entreprises</b><span>Dépannage, réseau, sécurité</span></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="is-visible">
+          <div class="eyebrow">BBRS MORPHIX IT Solutions · Dakar &amp; à distance</div>
+
+          <h1 class="hero-display-title">
+            Bienvenue chez <span class="brand-mark-accent">BBRS MORPHIX</span> IT Solutions !
+          </h1>
+
+          <p class="hero-intro-role">
+            Je suis <strong>Reve</strong>, diplômée en réseaux et systèmes informatiques et passionnée par les technologies.
+          </p>
+
+          <p class="hero-intro-body">
+            À travers mes connaissances, mes expériences et mes projets pratiques, je développe des solutions et accompagne les entreprises et les particuliers dans leurs besoins informatiques.
+          </p>
+
+          <div class="hero-engagement-box">
+            <p>
+              <strong>Mon engagement :</strong> travailler avec sérieux, apprendre continuellement et apporter des réponses adaptées à chaque besoin.
+            </p>
+          </div>
+
+          <div class="cta-row" style="margin-bottom:0">
+            <a class="btn turquoise" href="services.html?v=33">
+              Découvrir mes services
+              <span data-icon="arrow"></span>
+            </a>
+            <a class="btn ghost" href="apropos.html?v=33">Mon parcours</a>
+            <a class="btn ghost" href="intervention.html?v=33">Me contacter</a>
+          </div>
+        </div>
+
+        <!-- Portrait de Reve accompagné directement de son slogan -->
+        <figure class="portrait-stage">
+          <div class="portrait-back-accent" aria-hidden="true"></div>
+          <svg class="portrait-orbit-svg mx-float-slow" viewBox="0 0 420 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20 156 C 20 72, 86 14, 174 14" stroke="#58ABA8" stroke-opacity="0.52" stroke-width="1.2" stroke-dasharray="4 5"/>
+            <path d="M402 268 C 402 362, 338 432, 240 448" stroke="#9299E8" stroke-opacity="0.42" stroke-width="1.2"/>
+            <circle cx="20" cy="156" r="11" stroke="#58ABA8" stroke-opacity="0.45" stroke-width="1"/>
+            <circle cx="20" cy="156" r="3.5" fill="#58ABA8"/>
+            <circle cx="104" cy="28" r="3" fill="#9299E8"/>
+            <circle cx="396" cy="306" r="7" stroke="#9299E8" stroke-opacity="0.55" stroke-width="1"/>
+            <circle cx="396" cy="306" r="2.8" fill="#58ABA8"/>
+            <rect x="358" y="38" width="8" height="8" rx="1.8" transform="rotate(45 362 42)" stroke="#58ABA8" stroke-opacity="0.65" stroke-width="1.1"/>
+          </svg>
+
+          <div class="portrait-sculpted-card">
+            <img data-img="hero_image" src="image/ma-photo.jpg?v=33" alt="Portrait de Reve, diplômée en réseaux et systèmes informatiques chez BBRS MORPHIX IT Solutions">
+          </div>
+
+          <figcaption class="portrait-floating-badge is-motto">
+            <span class="portrait-motto-kicker"><i aria-hidden="true"></i>Reve · Ma devise</span>
+            <blockquote>« En informatique, on ne peut pas tout connaître, mais on peut tout apprendre. »</blockquote>
+          </figcaption>
+        </figure>
       </div>
     </div>
-  </div>
-  <div class="stage">
-    <div class="blob"></div>
-    <div class="mascot" data-slot="accueil" data-fallback="chip" data-img="hero_image"></div>
-  </div>
-</div></section>
+  </section>
 
-<section><div class="wrap">
-  <h2>Par où commencer ?</h2>
-  <div class="tiles" style="margin-top:2rem">
-    <a class="tile" href="services.html"><div class="ic" data-icon="tools"></div><h3>Services</h3><p>Dépannage, sécurité, réseaux : ce que je peux faire pour vous.</p></a>
-    <a class="tile" href="portfolio.html"><div class="ic" data-icon="frame"></div><h3>Portfolio</h3><p>Des exemples concrets de mon travail, en images.</p></a>
-    <a class="tile" href="tarif.html"><div class="ic" data-icon="tag"></div><h3>Tarif</h3><p>Des prix clairs, annoncés avant d'intervenir.</p></a>
-  </div>
-</div></section>
+  <!-- ==================== 2. SECTION IVOIRE : GALERIE FLUIDE DES SERVICES (GAUCHE -> DROITE) ==================== -->
+  <section class="home-services-sec">
+    <div class="wrap">
+      <div class="sec-head-split">
+        <div>
+          <div class="eyebrow">Accompagnement concret</div>
+          <h2>Des interventions claires, pensées pour vos systèmes comme pour votre tranquillité</h2>
+        </div>
+        <a class="btn sm ghost" href="services.html?v=33">Explorer les 6 services</a>
+      </div>
+    </div>
 
-<section class="band"><div class="wrap band-grid">
-  <div>
-    <h2>Un souci sur votre ordinateur ?</h2>
-    <p class="lead">Décrivez-moi le problème en quelques lignes. Je vous réponds avec une solution.</p>
-    <a class="btn" href="intervention.html">Demander une intervention</a>
-  </div>
-  <div class="bowl-big" data-slot="aide" data-fallback="tools"></div>
-</div></section>
+    <div class="services-glide-showcase" role="region" aria-label="Aperçu illustré des services informatiques">
+      <div class="services-glide-track">
+        <!-- Groupe principal -->
+        <div class="services-glide-group">
+          <article class="svc-glide-card">
+            <div class="svc-glide-media">
+              <img src="image/infra-reseau.jpg?v=33" alt="Baie réseau, câblage Ethernet et pare-feu pfSense" loading="lazy">
+              <span class="svc-glide-badge"><i data-icon="shield"></i> 01 · Pôle Réseau</span>
+            </div>
+            <div class="svc-glide-body">
+              <h3>Réseaux locaux et pare-feu pfSense</h3>
+              <p>Structuration de votre réseau local, protection de l'accès Internet avec pfSense, adressage IP/DNS/DHCP, VPN existant et câblage sur place.</p>
+              <div class="card-tags">
+                <span>pfSense</span>
+                <span>IP / DNS / DHCP</span>
+                <span>VPN</span>
+                <span>Câblage</span>
+              </div>
+              <a class="card-link" href="services.html?v=33">Découvrir ce domaine <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+
+          <article class="svc-glide-card is-alt">
+            <div class="svc-glide-media">
+              <img src="image/serveurs-systemes.jpg?v=33" alt="Serveurs en baie, Windows Server Active Directory et administration Linux" loading="lazy">
+              <span class="svc-glide-badge"><i data-icon="server"></i> 02 · Systèmes</span>
+            </div>
+            <div class="svc-glide-body">
+              <h3>Serveurs Windows et systèmes Linux</h3>
+              <p>Comptes Active Directory, stratégies GPO, sauvegarde planifiée de Windows Server et installation soignée sous Linux sur poste ou serveur.</p>
+              <div class="card-tags">
+                <span>Windows Server</span>
+                <span>Active Directory</span>
+                <span>Sauvegarde</span>
+                <span>Linux</span>
+              </div>
+              <a class="card-link" href="services.html?v=33">Découvrir ce domaine <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+
+          <article class="svc-glide-card">
+            <div class="svc-glide-media">
+              <img src="image/accueil.jpeg?v=33" alt="Tableaux de bord de supervision réseau Zabbix, Grafana et sécurité" loading="lazy">
+              <span class="svc-glide-badge"><i data-icon="activity"></i> 03 · Supervision</span>
+            </div>
+            <div class="svc-glide-body">
+              <h3>Suivi réseau Zabbix, Wazuh et Splunk</h3>
+              <p>Surveillance de la disponibilité de vos équipements, tableaux Grafana et suivi des journaux système avec Zabbix, Wazuh et Splunk.</p>
+              <div class="card-tags">
+                <span>Zabbix</span>
+                <span>Grafana</span>
+                <span>Wazuh</span>
+                <span>Splunk</span>
+              </div>
+              <a class="card-link" href="services.html?v=33">Découvrir ce domaine <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+
+          <article class="svc-glide-card is-alt">
+            <div class="svc-glide-media">
+              <img src="image/illus-aide.jpg?v=33" alt="Préparation de poste de travail, dépannage et création de site vitrine" loading="lazy">
+              <span class="svc-glide-badge"><i data-icon="globe"></i> 04 · Postes &amp; Web</span>
+            </div>
+            <div class="svc-glide-body">
+              <h3>Postes de travail et sites vitrines</h3>
+              <p>Préparation complète de vos ordinateurs Windows ou Linux, dépannage sur place ou à distance et création de sites vitrines professionnels.</p>
+              <div class="card-tags">
+                <span>Postes Windows / Linux</span>
+                <span>Dépannage</span>
+                <span>Sites vitrines</span>
+              </div>
+              <a class="card-link" href="services.html?v=33">Découvrir ce domaine <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Groupe miroir pour le défilement continu gauche -> droite sans coupure -->
+        <div class="services-glide-group" aria-hidden="true">
+          <article class="svc-glide-card">
+            <div class="svc-glide-media">
+              <img src="image/infra-reseau.jpg?v=33" alt="" loading="lazy">
+              <span class="svc-glide-badge"><i data-icon="shield"></i> 01 · Pôle Réseau</span>
+            </div>
+            <div class="svc-glide-body">
+              <h3>Réseaux locaux et pare-feu pfSense</h3>
+              <p>Structuration de votre réseau local, protection de l'accès Internet avec pfSense, adressage IP/DNS/DHCP, VPN existant et câblage sur place.</p>
+              <div class="card-tags">
+                <span>pfSense</span>
+                <span>IP / DNS / DHCP</span>
+                <span>VPN</span>
+                <span>Câblage</span>
+              </div>
+              <a class="card-link" href="services.html?v=33" tabindex="-1">Découvrir ce domaine <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+
+          <article class="svc-glide-card is-alt">
+            <div class="svc-glide-media">
+              <img src="image/serveurs-systemes.jpg?v=33" alt="" loading="lazy">
+              <span class="svc-glide-badge"><i data-icon="server"></i> 02 · Systèmes</span>
+            </div>
+            <div class="svc-glide-body">
+              <h3>Serveurs Windows et systèmes Linux</h3>
+              <p>Comptes Active Directory, stratégies GPO, sauvegarde planifiée de Windows Server et installation soignée sous Linux sur poste ou serveur.</p>
+              <div class="card-tags">
+                <span>Windows Server</span>
+                <span>Active Directory</span>
+                <span>Sauvegarde</span>
+                <span>Linux</span>
+              </div>
+              <a class="card-link" href="services.html?v=33" tabindex="-1">Découvrir ce domaine <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+
+          <article class="svc-glide-card">
+            <div class="svc-glide-media">
+              <img src="image/accueil.jpeg?v=33" alt="" loading="lazy">
+              <span class="svc-glide-badge"><i data-icon="activity"></i> 03 · Supervision</span>
+            </div>
+            <div class="svc-glide-body">
+              <h3>Suivi réseau Zabbix, Wazuh et Splunk</h3>
+              <p>Surveillance de la disponibilité de vos équipements, tableaux Grafana et suivi des journaux système avec Zabbix, Wazuh et Splunk.</p>
+              <div class="card-tags">
+                <span>Zabbix</span>
+                <span>Grafana</span>
+                <span>Wazuh</span>
+                <span>Splunk</span>
+              </div>
+              <a class="card-link" href="services.html?v=33" tabindex="-1">Découvrir ce domaine <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+
+          <article class="svc-glide-card is-alt">
+            <div class="svc-glide-media">
+              <img src="image/illus-aide.jpg?v=33" alt="" loading="lazy">
+              <span class="svc-glide-badge"><i data-icon="globe"></i> 04 · Postes &amp; Web</span>
+            </div>
+            <div class="svc-glide-body">
+              <h3>Postes de travail et sites vitrines</h3>
+              <p>Préparation complète de vos ordinateurs Windows ou Linux, dépannage sur place ou à distance et création de sites vitrines professionnels.</p>
+              <div class="card-tags">
+                <span>Postes Windows / Linux</span>
+                <span>Dépannage</span>
+                <span>Sites vitrines</span>
+              </div>
+              <a class="card-link" href="services.html?v=33" tabindex="-1">Découvrir ce domaine <span data-icon="arrow"></span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ACCÈS DISCRET : RÉALISATIONS, SUPPORTS & DEVIS ==================== -->
+  <section class="home-discreet-sec">
+    <div class="wrap">
+      <div class="discreet-sec-head">
+        <span class="discreet-kicker"><i aria-hidden="true"></i>Transparence et réalisations</span>
+        <h2>Découvrez mes travaux documentés et estimez votre besoin librement</h2>
+      </div>
+
+      <div class="atelier-discreet-grid">
+        <article class="discreet-card is-lead">
+          <div class="discreet-card-top">
+            <span class="discreet-tag">Portfolio pratique</span>
+            <span class="discreet-ic" data-icon="network"></span>
+          </div>
+          <h3>7 mises en situation autour de Zabbix, Splunk, Wazuh, pfSense, Windows Server et AWS</h3>
+          <p>Les étapes concrètes réalisées lors de mes labs, de mon stage et de mes accompagnements.</p>
+          <a class="discreet-link" href="portfolio.html?v=33">Parcourir mon portfolio <span data-icon="arrow"></span></a>
+        </article>
+
+        <article class="discreet-card">
+          <div class="discreet-card-top">
+            <span class="discreet-tag">Supports partagés</span>
+            <span class="discreet-ic" data-icon="doc"></span>
+          </div>
+          <h3>Fiches techniques Word, PDF et carnet de notes</h3>
+          <p>Consultez en lecture directe ou téléchargez librement mes synthèses et retours de pratique.</p>
+          <a class="discreet-link" href="documents.html?v=33">Ouvrir mes documents <span data-icon="arrow"></span></a>
+        </article>
+
+        <article class="discreet-card">
+          <div class="discreet-card-top">
+            <span class="discreet-tag">Devis transparent</span>
+            <span class="discreet-ic" data-icon="receipt"></span>
+          </div>
+          <h3>Grille tarifaire claire et reçu calculé en direct</h3>
+          <p>Sélectionnez vos prestations en FCFA, EUR ou USD et obtenez aussitôt votre reçu estimatif.</p>
+          <a class="discreet-link" href="tarif.html?v=33">Composer mon reçu de devis <span data-icon="arrow"></span></a>
+        </article>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="site-footer"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="aws-config.js?v=33"></script>
 <script src="config.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
+<script src="layout.js?v=33"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>

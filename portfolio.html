@@ -1,37 +1,92 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBRS_Morphix-it | Portfolio</title>
-<link rel="icon" href="image/logo.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Portfolio | Reve · BBRS MORPHIX IT Solutions</title>
+  <meta name="description" content="Portfolio de Reve chez BBRS MORPHIX IT Solutions : projets pratiques et labs documentés sur Zabbix, Splunk, Wazuh, pfSense, Active Directory, Cloud AWS et réseaux locaux.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=33">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="theme.css?v=33">
+  <link rel="stylesheet" href="extra.css?v=33">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-<section class="pagehead"><div class="wrap ph-grid">
-  <div>
-    <h1>Portfolio</h1>
-    <p class="lead">Quelques réalisations pour vous montrer ma façon de travailler.</p>
-  </div>
-  <div class="stage mini"><div class="blob"></div><div class="doodle" data-icon="frame"></div></div>
-</div></section>
+  <!-- ==================== 1. EN-TÊTE BLEU NUIT & MORPHIX CONNECTION ==================== -->
+  <section class="pagehead">
+    <div class="morphix-canvas" aria-hidden="true">
+      <svg viewBox="0 0 1440 360" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path class="mx-line-anim" d="M-20 280 C 320 220, 580 120, 930 175 C 1150 208, 1290 105, 1480 80" stroke="#58ABA8" stroke-opacity="0.24" stroke-width="1.1"/>
+        <circle cx="930" cy="175" r="3" fill="#9299E8" fill-opacity="0.65"/>
+      </svg>
+    </div>
 
-<section><div class="wrap">
-  <div data-medias="portfolio"></div>
-  <div id="liste-port" hidden></div>
-  <div style="margin-top:3rem"><a class="btn" href="intervention.html">Demander une intervention</a></div>
-</div></section>
+    <div class="wrap ph-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="index.html?v=33">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <span>Portfolio</span>
+        </nav>
+        <div class="eyebrow">Projets pratiques et labs documentés</div>
+        <h1>Mon portfolio</h1>
+        <p class="lead" style="margin-bottom:0">
+          Parcourez mes réalisations et labs pratiques autour de Zabbix, Splunk, Wazuh, pfSense, Windows Server, du Cloud AWS et des réseaux locaux. Cliquez sur un projet pour lire les étapes mises en œuvre.
+        </p>
+      </div>
+
+      <div class="ph-badge-card">
+        <img src="image/logo.png?v=33" alt="Logo BBRS MORPHIX IT Solutions">
+        <div>
+          <b>Réalisations de Reve</b>
+          <small>Filtrez par domaine ou par outil</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SECTION IVOIRE : GALERIE FILTRABLE ==================== -->
+  <section>
+    <div class="wrap">
+      <div data-medias="portfolio"></div>
+      <div class="m-grid" id="liste-portfolio" hidden style="margin-top:2rem"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. INVITATION AU CONTACT ==================== -->
+  <section class="band">
+    <div class="wrap">
+      <div class="band-simple">
+        <div>
+          <div class="eyebrow">Échange direct</div>
+          <h2>Besoin d'une installation similaire ou d'une personne motivée dans votre équipe ?</h2>
+          <p class="lead">Parlons simplement de votre environnement ou d'une opportunité de stage, d'emploi ou de collaboration.</p>
+        </div>
+        <div class="band-actions">
+          <a class="btn turquoise" href="intervention.html?v=33">Contacter Reve</a>
+          <a class="btn ghost" href="documents.html?v=33">Voir mes supports Word et PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="site-footer"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="aws-config.js?v=33"></script>
 <script src="config.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
-<script src="medias.js"></script>
+<script src="layout.js?v=33"></script>
+<script src="app.js?v=33"></script>
+<script src="medias.js?v=33"></script>
 </body>
 </html>

@@ -1,33 +1,169 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BBRS_Morphix-it | Documents</title>
-<link rel="icon" href="image/logo.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Documents et Notes | Reve · BBRS MORPHIX IT Solutions</title>
+  <meta name="description" content="Consultez et téléchargez les supports techniques Word et PDF ainsi que les notes pratiques de Reve chez BBRS MORPHIX IT Solutions.">
+  <link rel="icon" type="image/png" href="image/favicon.png?v=33">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png?v=33">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="theme.css?v=33">
+  <link rel="stylesheet" href="extra.css?v=33">
 </head>
 <body>
 <header id="site-header"></header>
 
 <main>
-<section class="pagehead"><div class="wrap">
-  <h1>Documents</h1>
-  <p class="lead">Documents à télécharger.</p>
-</div></section>
+  <!-- ==================== 1. EN-TÊTE BLEU NUIT & MORPHIX CONNECTION ==================== -->
+  <section class="pagehead">
+    <div class="morphix-canvas" aria-hidden="true">
+      <svg viewBox="0 0 1440 360" fill="none" preserveAspectRatio="xMidYMid slice">
+        <path class="mx-line-anim" d="M-20 285 C 330 225, 590 120, 935 175 C 1150 208, 1295 105, 1480 80" stroke="#58ABA8" stroke-opacity="0.24" stroke-width="1.1"/>
+        <circle cx="935" cy="175" r="3" fill="#9299E8" fill-opacity="0.65"/>
+      </svg>
+    </div>
 
-<section><div class="wrap">
-  <p id="docs-statut">Chargement…</p>
-  <ul id="docs-liste"></ul>
-</div></section>
+    <div class="wrap ph-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="index.html?v=33">Accueil</a>
+          <span aria-hidden="true">/</span>
+          <span>Documents</span>
+        </nav>
+        <div class="eyebrow">Ressources et apprentissages</div>
+        <h1>Mes documents et supports partagés</h1>
+        <p class="lead" style="margin-bottom:0.65rem">
+          « Voici mon travail, il grandit et s'affine au fil de mes projets et de mes apprentissages. »
+        </p>
+        <p class="ph-subtext">
+          Retrouvez ici mes fiches récapitulatives, procédures techniques et dossiers aux formats <strong>Word (.docx)</strong> et <strong>PDF (.pdf)</strong>, ainsi que mes notes écrites.
+        </p>
+      </div>
+
+      <div class="ph-badge-card">
+        <img src="image/logo.png?v=33" alt="Logo BBRS MORPHIX IT Solutions">
+        <div>
+          <b>Formats Word et PDF</b>
+          <small>Aperçu en ligne et téléchargement libre</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SECTION IVOIRE : DOCUMENTS WORD / PDF & NOTES ==================== -->
+  <section>
+    <div class="wrap">
+      <div class="docs-stats-bar cols-4">
+        <div class="doc-stat-tile">
+          <div class="doc-stat-num" id="stat-total-docs">2</div>
+          <div class="doc-stat-label">
+            <b>Documents publiés</b>
+            <small>Fiches et procédures</small>
+          </div>
+        </div>
+        <div class="doc-stat-tile">
+          <div class="doc-stat-num is-pdf" id="stat-pdf-docs">1</div>
+          <div class="doc-stat-label">
+            <b>Supports PDF</b>
+            <small>Lecture directe ou téléchargement</small>
+          </div>
+        </div>
+        <div class="doc-stat-tile">
+          <div class="doc-stat-num is-word" id="stat-word-docs">1</div>
+          <div class="doc-stat-label">
+            <b>Dossiers Word</b>
+            <small>Prêts à ouvrir dans Word</small>
+          </div>
+        </div>
+        <div class="doc-stat-tile">
+          <div class="doc-stat-num is-pub" id="stat-pub-notes">1</div>
+          <div class="doc-stat-label">
+            <b>Notes écrites</b>
+            <small>Retours de pratique</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="docs-controls-bar">
+        <div class="doc-filter-tabs" role="tablist" aria-label="Filtrer par type de fichier">
+          <button type="button" class="doc-filter-btn active" data-doc-filter="all">Tous les fichiers</button>
+          <button type="button" class="doc-filter-btn" data-doc-filter="pdf">PDF uniquement</button>
+          <button type="button" class="doc-filter-btn" data-doc-filter="word">Word uniquement</button>
+        </div>
+
+        <div class="doc-search-wrap">
+          <input type="search" id="doc-search-input" placeholder="Rechercher un sujet (pfSense, Windows Server, Zabbix...)" aria-label="Rechercher un document ou une publication">
+        </div>
+      </div>
+
+      <div class="docs-showcase-grid" id="docs-grid"></div>
+
+      <div class="pub-section-box" id="mes-publications">
+        <div class="sec-head" style="margin-bottom:1rem">
+          <div class="morphix-divider" aria-hidden="true">
+            <span class="morphix-divider-dot"></span>
+            <span class="morphix-divider-line"></span>
+            <span class="morphix-divider-ring"></span>
+          </div>
+          <div class="eyebrow">Carnet de pratique</div>
+          <h2>Mes notes et retours d'expérience</h2>
+          <p>Mes résumés de configuration et comptes rendus rédigés au fil de mes labs et mises en situation.</p>
+        </div>
+
+        <div class="pub-grid" id="pub-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. BANDEAU RECRUTEURS / CLIENTS ==================== -->
+  <section class="band">
+    <div class="wrap">
+      <div class="band-simple">
+        <div>
+          <div class="eyebrow">Stage, emploi ou besoin client</div>
+          <h2>Vous souhaitez recevoir mon dossier complet ou échanger sur un projet ?</h2>
+          <p class="lead">Je vous réponds volontiers et reste à votre écoute pour toute question.</p>
+        </div>
+        <div class="band-actions">
+          <a class="btn turquoise" href="intervention.html?v=33">Écrire à Reve</a>
+          <a class="btn ghost" href="tarif.html?v=33">Consulter mes tarifs</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<!-- Fenêtre d'aperçu PDF en direct -->
+<div class="bbrs-modal-backdrop" id="pdf-preview-modal" hidden>
+  <div class="bbrs-modal wide" role="dialog" aria-modal="true" aria-labelledby="pdf-preview-title">
+    <div class="bbrs-modal-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:0.2rem">Lecture directe PDF</span>
+        <h3 id="pdf-preview-title" style="margin:0;font-size:1.12rem">Aperçu du document</h3>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <a class="btn sm turquoise" id="pdf-preview-download" href="#" download>Télécharger</a>
+        <button type="button" class="bbrs-modal-close" data-close-pdf-modal aria-label="Fermer">✕</button>
+      </div>
+    </div>
+    <iframe id="pdf-preview-iframe" class="pdf-preview-frame" title="Aperçu du fichier PDF" src="about:blank"></iframe>
+  </div>
+</div>
 
 <footer id="site-footer"></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="aws-config.js?v=33"></script>
 <script src="config.js"></script>
-<script src="layout.js"></script>
-<script src="app.js"></script>
-<script src="documents.js"></script>
+<script src="layout.js?v=33"></script>
+<script src="catalogue-public.js?v=33"></script>
+<script src="documents.js?v=33"></script>
 </body>
 </html>
